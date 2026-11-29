@@ -3,6 +3,7 @@ import type { RouteObject } from "react-router";
 import { AppShell } from "@/components/app-shell";
 import { RequireRole } from "@/components/require-role";
 import { RequireAuth } from "@/components/require-auth";
+import { EodPage } from "@/pages/admin/eod";
 import { InventoryPage } from "@/pages/admin/inventory";
 import { TicketHistoryPage } from "@/pages/admin/tickets";
 import { MachinesPage } from "@/pages/admin/machines";
@@ -34,6 +35,7 @@ export const routes: RouteObject[] = [
               {
                 element: <RequireRole role="admin" />,
                 children: [
+                  { path: "eod", element: <EodPage /> },
                   { path: "history", element: <TicketHistoryPage /> },
                   { path: "machines", element: <MachinesPage /> },
                   { path: "prices", element: <PricesPage /> },

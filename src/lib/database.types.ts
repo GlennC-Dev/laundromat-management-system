@@ -325,7 +325,92 @@ export type Database = {
         Relationships: [];
       };
     };
-    Views: { [_ in never]: never };
+    Views: {
+      mart_eod: {
+        Row: {
+          business_date: string | null;
+          wash_jobs: number | null;
+          dry_jobs: number | null;
+          machine_jobs: number | null;
+          counter_sales: number | null;
+          machine_hours: number | null;
+          fleet_utilization: number | null;
+          kwh_est: number | null;
+          litres_est: number | null;
+          utility_cost_est: number | null;
+          runs_missing_rates: number | null;
+          pending_at_close_count: number | null;
+          pending_at_close_value: number | null;
+          gross_revenue: number | null;
+          service_revenue: number | null;
+          item_revenue: number | null;
+          cash: number | null;
+          gcash: number | null;
+          maya: number | null;
+          bank_transfer: number | null;
+          card: number | null;
+          collected: number | null;
+          payment_variance: number | null;
+          supplies_cost: number | null;
+          operating_expenses: number | null;
+          operating_margin: number | null;
+          operating_margin_pct: number | null;
+        };
+        Relationships: [];
+      };
+      mart_machine_daily: {
+        Row: {
+          machine_id: string | null;
+          machine_label: string | null;
+          machine_type: E["machine_type"] | null;
+          business_date: string | null;
+          jobs: number | null;
+          machine_hours: number | null;
+          utilization: number | null;
+        };
+        Relationships: [];
+      };
+      eod_voids: {
+        Row: {
+          ticket_id: string | null;
+          business_date: string | null;
+          kind: E["ticket_kind"] | null;
+          machine_label: string | null;
+          total: number | null;
+          void_reason: string | null;
+          halt_reason: E["halt_reason"] | null;
+          started_at: string | null;
+          voided_at: string | null;
+          voided_by_name: string | null;
+          created_by_name: string | null;
+        };
+        Relationships: [];
+      };
+      mart_outage_days: {
+        Row: {
+          outage_id: string | null;
+          machine_id: string | null;
+          machine_label: string | null;
+          reason: E["outage_reason"] | null;
+          note: string | null;
+          business_date: string | null;
+          started_at: string | null;
+          ended_at: string | null;
+        };
+        Relationships: [];
+      };
+      dq_issues: {
+        Row: {
+          issue: string | null;
+          business_date: string | null;
+          ticket_id: string | null;
+          machine_id: string | null;
+          detail: string | null;
+          amount: number | null;
+        };
+        Relationships: [];
+      };
+    };
     Functions: {
       app_role: { Args: never; Returns: E["user_role"] };
       create_ticket: {

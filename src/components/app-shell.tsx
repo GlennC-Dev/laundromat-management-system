@@ -8,6 +8,7 @@ import { useProfile, type Profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
 const adminLinks = [
+  { to: "/eod", label: "End of day" },
   { to: "/history", label: "Tickets" },
   { to: "/machines", label: "Machines" },
   { to: "/prices", label: "Prices" },
