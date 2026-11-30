@@ -3,14 +3,6 @@ import type { RouteObject } from "react-router";
 import { AppShell } from "@/components/app-shell";
 import { RequireRole } from "@/components/require-role";
 import { RequireAuth } from "@/components/require-auth";
-import { EodPage } from "@/pages/admin/eod";
-import { TrendsPage } from "@/pages/admin/trends";
-import { InventoryPage } from "@/pages/admin/inventory";
-import { TicketHistoryPage } from "@/pages/admin/tickets";
-import { MachinesPage } from "@/pages/admin/machines";
-import { PricesPage } from "@/pages/admin/prices";
-import { SettingsPage } from "@/pages/admin/settings";
-import { UsersPage } from "@/pages/admin/users";
 import { ErrorPage } from "@/pages/error-page";
 import { HomePage } from "@/pages/home";
 import { LoginPage } from "@/pages/login";
@@ -36,14 +28,52 @@ export const routes: RouteObject[] = [
               {
                 element: <RequireRole role="admin" />,
                 children: [
-                  { path: "eod", element: <EodPage /> },
-                  { path: "trends", element: <TrendsPage /> },
-                  { path: "history", element: <TicketHistoryPage /> },
-                  { path: "machines", element: <MachinesPage /> },
-                  { path: "prices", element: <PricesPage /> },
-                  { path: "inventory", element: <InventoryPage /> },
-                  { path: "settings", element: <SettingsPage /> },
-                  { path: "users", element: <UsersPage /> },
+                  {
+                    path: "eod",
+                    lazy: async () => ({ Component: (await import("@/pages/admin/eod")).EodPage }),
+                  },
+                  {
+                    path: "trends",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/trends")).TrendsPage,
+                    }),
+                  },
+                  {
+                    path: "history",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/tickets")).TicketHistoryPage,
+                    }),
+                  },
+                  {
+                    path: "machines",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/machines")).MachinesPage,
+                    }),
+                  },
+                  {
+                    path: "prices",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/prices")).PricesPage,
+                    }),
+                  },
+                  {
+                    path: "inventory",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/inventory")).InventoryPage,
+                    }),
+                  },
+                  {
+                    path: "settings",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/settings")).SettingsPage,
+                    }),
+                  },
+                  {
+                    path: "users",
+                    lazy: async () => ({
+                      Component: (await import("@/pages/admin/users")).UsersPage,
+                    }),
+                  },
                 ],
               },
             ],
