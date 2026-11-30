@@ -23,6 +23,7 @@ function builder(table: string) {
     "not",
     "gte",
     "lt",
+    "lte",
     "range",
     "order",
     "limit",

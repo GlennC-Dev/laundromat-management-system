@@ -468,6 +468,10 @@ export type Database = {
         Args: { p_ticket_id: string; p_reason: E["halt_reason"]; p_note?: string };
         Returns: undefined;
       };
+      trend_hours: {
+        Args: { p_from: string; p_to: string };
+        Returns: { dow: number; hour: number; jobs: number }[];
+      };
       take_machine_down: {
         Args: { p_machine_id: string; p_reason: E["outage_reason"]; p_note?: string };
         Returns: undefined;

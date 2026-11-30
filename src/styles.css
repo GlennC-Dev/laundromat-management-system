@@ -61,6 +61,9 @@
   --color-highlight-foreground: var(--highlight-foreground);
   --color-signal: var(--signal);
   --color-signal-foreground: var(--signal-foreground);
+  --color-viz-1: var(--viz-1);
+  --color-viz-2: var(--viz-2);
+  --color-viz-3: var(--viz-3);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -102,6 +105,10 @@
   --highlight-foreground: oklch(0.314 0.11 297);
   --signal: oklch(0.52 0.1 6);
   --signal-foreground: oklch(0.985 0.012 109);
+  /* Data-viz series, in fixed order. Validated (adjacent-pair CVD, lightness band, 3:1 contrast) against the card surface. */
+  --viz-1: oklch(0.46 0.16 328);
+  --viz-2: oklch(0.65 0.13 82);
+  --viz-3: oklch(0.58 0.13 10);
   --chart-1: oklch(0.456 0.155 328);
   --chart-2: oklch(0.584 0.093 6);
   --chart-3: oklch(0.314 0.11 297);
@@ -141,6 +148,9 @@
   --highlight-foreground: oklch(0.942 0.096 109.4);
   --signal: oklch(0.584 0.093 6);
   --signal-foreground: oklch(0.15 0.02 280);
+  --viz-1: oklch(0.66 0.16 328);
+  --viz-2: oklch(0.685 0.13 90);
+  --viz-3: oklch(0.67 0.12 10);
   --chart-1: oklch(0.65 0.15 328);
   --chart-2: oklch(0.7 0.1 6);
   --chart-3: oklch(0.942 0.096 109.4);

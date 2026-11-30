@@ -9,6 +9,7 @@ import { cn } from "@/lib/utils";
 
 const adminLinks = [
   { to: "/eod", label: "End of day" },
+  { to: "/trends", label: "Trends" },
   { to: "/history", label: "Tickets" },
   { to: "/machines", label: "Machines" },
   { to: "/prices", label: "Prices" },
