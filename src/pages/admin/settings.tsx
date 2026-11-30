@@ -166,6 +166,44 @@ function SettingsForm({ s }: { s: Tables<"settings"> }) {
   );
 }
 
+function TestMode({ on }: { on: boolean }) {
+  const qc = useQueryClient();
+  const toggle = useMutation({
+    mutationFn: async (next: boolean) => {
+      const { error } = await supabase.from("settings").update({ test_mode: next }).eq("id", true);
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await Promise.all([
+        qc.invalidateQueries({ queryKey: ["settings"] }),
+        qc.invalidateQueries({ queryKey: ["test_mode"] }),
+      ]);
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  return (
+    <section className="space-y-2 rounded-xl border bg-background p-4">
+      <h2 className="text-lg font-semibold">Test mode</h2>
+      <label className="flex items-start gap-3 text-sm">
+        <input
+          type="checkbox"
+          className="mt-1 size-4"
+          checked={on}
+          disabled={toggle.isPending}
+          onChange={(e) => toggle.mutate(e.target.checked)}
+        />
+        <span>
+          Show a "Test: finish in 3s" button on running jobs on W1 and D1 (admins only).
+          <span className="block text-muted-foreground">
+            Skipped jobs are left out of utilisation and utility estimates. Turn this off for a real
+            shop.
+          </span>
+        </span>
+      </label>
+    </section>
+  );
+}
+
 const rateSchema = z.object({
   kind: z.enum(["electricity", "water"]),
   rate: positive("Enter the rate"),
@@ -293,6 +331,7 @@ export function SettingsPage() {
       {settings.isLoading && <p className="text-sm text-muted-foreground">Loading…</p>}
       {settings.isError && <p className="text-sm text-destructive">Could not load settings.</p>}
       {settings.data && <SettingsForm s={settings.data} />}
+      {settings.data && <TestMode on={settings.data.test_mode} />}
       <UtilityRates />
     </div>
   );

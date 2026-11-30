@@ -39,6 +39,26 @@ export function useOpenOutages() {
   });
 }
 
+/** Whether test mode is on. Only an admin can read settings, so staff never see it. */
+export function useTestMode(isAdmin: boolean) {
+  return useQuery({
+    queryKey: ["test_mode"],
+    enabled: isAdmin,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("settings")
+        .select("test_mode")
+        .eq("id", true)
+        .single();
+      if (error) throw error;
+      return data.test_mode;
+    },
+  });
+}
+
+/** The machines test mode can fast-forward (the database enforces the same two). */
+export const TEST_MACHINES = ["W1", "D1"];
+
 export function usePriceList() {
   return useQuery({
     queryKey: ["price_list"],

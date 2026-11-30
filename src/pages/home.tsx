@@ -1,6 +1,8 @@
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router";
 import { ShoppingBag } from "lucide-react";
+import { toast } from "sonner";
 
 import { HALT_COOLDOWN_MS } from "@/components/ticket/halt-dialog";
 import { OrdersStrip } from "@/components/orders-strip";
@@ -14,6 +16,7 @@ import { TicketSheet } from "@/components/ticket/ticket-sheet";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatPeso, formatTime } from "@/lib/format";
+import { supabase } from "@/lib/supabase";
 import type { Profile } from "@/lib/profile";
 import {
   formatDuration,
@@ -24,6 +27,8 @@ import {
   useOpenOrders,
   useOpenOutages,
   useOpenTickets,
+  useTestMode,
+  TEST_MACHINES,
   type Machine,
   type Outage,
   type Order,
@@ -38,6 +43,7 @@ function Tile({
   onStart,
   onOpen,
   onOutage,
+  onTestSkip,
   outage,
   coolingUntil,
   customer,
@@ -46,6 +52,7 @@ function Tile({
   customer?: string | undefined;
   outage?: Outage | undefined; // why it is out of service
   onOutage: () => void;
+  onTestSkip?: (() => void) | undefined; // test mode only: finish the running job in 3 s
   tickets: Ticket[]; // open tickets on this machine, newest first
   now: number;
   coolingUntil?: number | undefined;
@@ -132,6 +139,18 @@ function Tile({
         </button>
       )}
 
+      {onTestSkip && current && state?.kind === "running" && (
+        <Button
+          variant="ghost"
+          size="sm"
+          className="text-muted-foreground"
+          aria-label={`Test: finish ${machine.label} in 3 seconds`}
+          onClick={onTestSkip}
+        >
+          Test: finish in 3s
+        </Button>
+      )}
+
       {earlier.length > 0 && (
         <button
           type="button"
@@ -192,7 +211,9 @@ function Group({
   customers,
   outages,
   onOutage,
+  onTestSkip,
 }: {
+  onTestSkip?: ((m: Machine) => void) | undefined;
   outages: Map<string, Outage>;
   onOutage: (m: Machine) => void;
   customers: Map<number, string>;
@@ -219,6 +240,9 @@ function Group({
             customer={customerOf(ticketsBy.get(m.id)?.[0], customers)}
             outage={outages.get(m.id)}
             onOutage={() => onOutage(m)}
+            onTestSkip={
+              onTestSkip && TEST_MACHINES.includes(m.label) ? () => onTestSkip(m) : undefined
+            }
             onStart={() => onStart(m)}
             onOpen={onOpen}
           />
@@ -236,6 +260,19 @@ export function HomePage() {
   const orders = useOpenOrders();
   const outageRows = useOpenOutages();
   const now = useNow();
+  const qc = useQueryClient();
+  const testMode = useTestMode(me.role === "admin");
+  const testSkip = useMutation({
+    mutationFn: async (m: Machine) => {
+      const { error } = await supabase.rpc("test_skip_machine", { p_machine_id: m.id });
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["open_tickets"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  const onTestSkip = testMode.data === true ? (m: Machine) => testSkip.mutate(m) : undefined;
   const [outageFor, setOutageFor] = useState<Machine | null>(null);
   const [starting, setStarting] = useState<Machine | null>(null);
   const [viewing, setViewing] = useState<Ticket | null>(null);
@@ -313,6 +350,7 @@ export function HomePage() {
         customers={customers}
         outages={outages}
         onOutage={setOutageFor}
+        onTestSkip={onTestSkip}
         onStart={setStarting}
         onOpen={setViewing}
       />
@@ -325,6 +363,7 @@ export function HomePage() {
         customers={customers}
         outages={outages}
         onOutage={setOutageFor}
+        onTestSkip={onTestSkip}
         onStart={setStarting}
         onOpen={setViewing}
       />

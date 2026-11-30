@@ -229,6 +229,7 @@ export type Database = {
           dryer_duty_dry: number;
           id: boolean;
           opening_time: string;
+          test_mode: boolean;
           timezone: string;
           washer_load_factor: number;
           water_factor_clean: number;
@@ -243,6 +244,7 @@ export type Database = {
           dryer_duty_dry?: number;
           id?: boolean;
           opening_time?: string;
+          test_mode?: boolean;
           timezone?: string;
           washer_load_factor?: number;
           water_factor_clean?: number;
@@ -257,6 +259,7 @@ export type Database = {
           dryer_duty_dry?: number;
           id?: boolean;
           opening_time?: string;
+          test_mode?: boolean;
           timezone?: string;
           washer_load_factor?: number;
           water_factor_clean?: number;
@@ -276,6 +279,8 @@ export type Database = {
           detergent_unit_price: number;
           dry_ext_unit_price: number;
           ends_at: string;
+          ends_at_override: string | null;
+          test_skipped: boolean;
           extra_dry_minutes: number;
           extra_spin_count: number;
           fabcon_qty: number;
@@ -472,6 +477,7 @@ export type Database = {
         Args: { p_from: string; p_to: string };
         Returns: { dow: number; hour: number; jobs: number }[];
       };
+      test_skip_machine: { Args: { p_machine_id: string }; Returns: undefined };
       take_machine_down: {
         Args: { p_machine_id: string; p_reason: E["outage_reason"]; p_note?: string };
         Returns: undefined;
