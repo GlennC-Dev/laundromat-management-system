@@ -19,6 +19,7 @@ import { formatNumber, formatPeso, formatTime } from "@/lib/format";
 import { HALT_LABEL, shiftDate, useEod, useEodDates } from "@/lib/reports";
 import { useMachines } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
+import { usePageTitle } from "@/lib/page-title";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 const dateLabel = (d: string, long = true) =>
@@ -102,6 +103,7 @@ function CashCheck({ expected }: { expected: number }) {
 }
 
 export function EodPage() {
+  usePageTitle("End of day");
   const dates = useEodDates();
   const [params, setParams] = useSearchParams();
   const latest = dates.data?.[0];

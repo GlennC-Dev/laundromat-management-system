@@ -30,6 +30,7 @@ import { adminUsers } from "@/lib/admin-users";
 import type { Tables } from "@/lib/database.types";
 import type { Profile } from "@/lib/profile";
 import { supabase } from "@/lib/supabase";
+import { usePageTitle } from "@/lib/page-title";
 
 type Row = Tables<"profiles">;
 const ROLE_OPTIONS = [
@@ -206,6 +207,7 @@ function EditDialog({ user, onClose }: { user: Row | null; onClose: () => void }
 }
 
 export function UsersPage() {
+  usePageTitle("Users");
   const me = useOutletContext<Profile>();
   const [editing, setEditing] = useState<Row | null>(null);
   const [creating, setCreating] = useState(false);

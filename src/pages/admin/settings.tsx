@@ -18,6 +18,7 @@ import {
 import type { Tables } from "@/lib/database.types";
 import { todayISO } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
+import { usePageTitle } from "@/lib/page-title";
 
 const factor = (msg: string) =>
   z
@@ -311,6 +312,7 @@ function UtilityRates() {
 }
 
 export function SettingsPage() {
+  usePageTitle("Settings");
   const settings = useQuery({
     queryKey: ["settings"],
     queryFn: async () => {

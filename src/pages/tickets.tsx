@@ -13,6 +13,7 @@ import {
   useTodaysTickets,
   type Ticket,
 } from "@/lib/tickets";
+import { usePageTitle } from "@/lib/page-title";
 
 function StatusBadge({ t }: { t: Ticket }) {
   if (t.voided_at) return <Badge variant="destructive">Voided</Badge>;
@@ -21,6 +22,7 @@ function StatusBadge({ t }: { t: Ticket }) {
 }
 
 export function TicketsPage() {
+  usePageTitle("Today");
   const me = useOutletContext<Profile>();
   const tickets = useTodaysTickets();
   const machines = useMachines();

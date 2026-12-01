@@ -1,14 +1,7 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# The app sits behind a sign-in, so there is nothing to index beyond the public pages.
 User-agent: *
-Allow: /
+Allow: /$
+Allow: /login
+Allow: /privacy
+Allow: /terms
+Disallow: /

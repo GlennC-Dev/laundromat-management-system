@@ -5,6 +5,7 @@ import { RequireRole } from "@/components/require-role";
 import { RequireAuth } from "@/components/require-auth";
 import { ErrorPage } from "@/pages/error-page";
 import { HomePage } from "@/pages/home";
+import { PrivacyPage, TermsPage } from "@/pages/legal";
 import { LoginPage } from "@/pages/login";
 import { NotFoundPage } from "@/pages/not-found";
 import { TicketsPage } from "@/pages/tickets";
@@ -17,6 +18,8 @@ export const routes: RouteObject[] = [
     errorElement: <ErrorPage />,
     children: [
       { path: "login", element: <LoginPage /> },
+      { path: "privacy", element: <PrivacyPage /> },
+      { path: "terms", element: <TermsPage /> },
       {
         element: <RequireAuth />,
         children: [

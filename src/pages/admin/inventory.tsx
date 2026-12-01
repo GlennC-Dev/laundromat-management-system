@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/table";
 import { formatPeso } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
+import { usePageTitle } from "@/lib/page-title";
 
 const ITEM_LABEL = { detergent: "Detergent", fabcon: "Fabric conditioner" } as const;
 
@@ -37,6 +38,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export function InventoryPage() {
+  usePageTitle("Inventory");
   const qc = useQueryClient();
   const stock = useQuery({
     queryKey: ["stock_levels"],

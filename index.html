@@ -7,10 +7,42 @@
       name="description"
       content="Laundromat Management System: tickets, machines and daily reports for a single shop."
     />
-    <meta name="theme-color" content="#392061" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Laundromat Management System" />
+    <meta property="og:title" content="Laundromat Management System" />
+    <meta
+      property="og:description"
+      content="Tickets, machines and daily reports for a single shop."
+    />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Laundromat Management System" />
+    <meta
+      name="twitter:description"
+      content="Tickets, machines and daily reports for a single shop."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="theme-color" content="#F2F0FA" />
+    <script>
+      // Set the theme before first paint so a dark-mode user never sees a white flash.
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) {
+            document.documentElement.classList.add("dark");
+            document.querySelector('meta[name="theme-color"]').setAttribute("content", "#0B0614");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>Laundromat Management System</title>
   </head>
   <body>

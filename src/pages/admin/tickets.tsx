@@ -24,6 +24,7 @@ import {
 import { formatPeso, todayISO } from "@/lib/format";
 import { supabase } from "@/lib/supabase";
 import { PAYMENT_LABEL, formatPhone, useMachines, type Ticket } from "@/lib/tickets";
+import { usePageTitle } from "@/lib/page-title";
 
 const PAGE = 50;
 
@@ -129,6 +130,7 @@ function StatusBadge({ t }: { t: Ticket }) {
 }
 
 export function TicketHistoryPage() {
+  usePageTitle("History");
   const machines = useMachines();
   const [filters, setFilters] = useState<Filters>(() => ({
     from: daysAgo(6),

@@ -24,6 +24,7 @@ import {
   weeklyBuckets,
   useTrends,
 } from "@/lib/trends";
+import { usePageTitle } from "@/lib/page-title";
 
 const pct = (n: number) => `${Math.round(n * 100)}%`;
 
@@ -54,6 +55,7 @@ function Stat({
 }
 
 export function TrendsPage() {
+  usePageTitle("Trends");
   const [params, setParams] = useSearchParams();
   const dates = useEodDates();
   const machines = useMachines();

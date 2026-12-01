@@ -19,6 +19,7 @@ import { Form } from "@/components/ui/form";
 import { formatPeso, todayISO } from "@/lib/format";
 import { buildSlots, priceFor, slotKey, type PriceRow, type Slot } from "@/lib/price-slots";
 import { supabase } from "@/lib/supabase";
+import { usePageTitle } from "@/lib/page-title";
 
 const schema = z.object({
   price: z
@@ -175,6 +176,7 @@ function Section({
 }
 
 export function PricesPage() {
+  usePageTitle("Prices");
   const [slot, setSlot] = useState<Slot | null>(null);
   const machines = useQuery({
     queryKey: ["machines"],

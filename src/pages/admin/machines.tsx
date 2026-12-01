@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/table";
 import type { Tables } from "@/lib/database.types";
 import { supabase } from "@/lib/supabase";
+import { usePageTitle } from "@/lib/page-title";
 
 type Machine = Tables<"machines">;
 
@@ -198,6 +199,7 @@ function MachineDialog({
 }
 
 export function MachinesPage() {
+  usePageTitle("Machines");
   const [editing, setEditing] = useState<Machine | null>(null);
   const [open, setOpen] = useState(false);
   const machines = useQuery({

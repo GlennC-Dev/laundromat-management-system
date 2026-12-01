@@ -1,6 +1,7 @@
 import { WashingMachine } from "lucide-react";
 import { NavLink, Outlet } from "react-router";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/lib/auth";
@@ -93,6 +94,7 @@ export function AppShell() {
           </nav>
           <div className="flex items-center gap-2">
             <span className="hidden text-sm md:inline">{me.display_name}</span>
+            <ThemeToggle />
             <Badge variant={me.role === "admin" ? "default" : "secondary"}>{me.role}</Badge>
             <Button variant="ghost" size="sm" onClick={() => void signOut()}>
               Sign out

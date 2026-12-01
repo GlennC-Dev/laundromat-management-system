@@ -35,6 +35,7 @@ import {
   type Ticket,
 } from "@/lib/tickets";
 import { cn } from "@/lib/utils";
+import { usePageTitle } from "@/lib/page-title";
 
 function Tile({
   machine,
@@ -253,6 +254,7 @@ function Group({
 }
 
 export function HomePage() {
+  usePageTitle("Floor");
   const me = useOutletContext<Profile>();
   useOpenTicketRealtime();
   const machines = useMachines();

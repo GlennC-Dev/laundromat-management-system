@@ -2,7 +2,7 @@ import { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { WashingMachine } from "lucide-react";
 import { useForm } from "react-hook-form";
-import { Navigate, useLocation, useNavigate } from "react-router";
+import { Navigate, useLocation, useNavigate, Link } from "react-router";
 import { z } from "zod";
 
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,8 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/auth";
+import { ThemeToggle } from "@/components/theme-toggle";
+import { usePageTitle } from "@/lib/page-title";
 
 const schema = z.object({
   email: z.string().trim().min(1, "Enter your email").email("Enter a valid email"),
@@ -24,6 +26,7 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export function LoginPage() {
+  usePageTitle("Sign in");
   const { session, loading, signIn } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -45,7 +48,10 @@ export function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
+    <main className="relative flex min-h-screen items-center justify-center bg-muted/40 px-4 py-10">
+      <div className="absolute right-3 top-3">
+        <ThemeToggle />
+      </div>
       <div className="w-full max-w-sm">
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <div className="flex size-12 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
@@ -102,6 +108,15 @@ export function LoginPage() {
             </form>
           </Form>
         </div>
+        <p className="mt-6 text-center text-xs text-muted-foreground">
+          <Link to="/privacy" className="underline underline-offset-4">
+            Privacy
+          </Link>{" "}
+          ·{" "}
+          <Link to="/terms" className="underline underline-offset-4">
+            Terms
+          </Link>
+        </p>
       </div>
     </main>
   );
