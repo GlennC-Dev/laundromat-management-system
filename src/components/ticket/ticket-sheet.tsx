@@ -48,7 +48,7 @@ function Body({
   onClose: () => void;
   onHalted: (machineId: string) => void;
   onOpenOrder: (o: Order) => void;
-  onStartDryer: (o: Order) => void;
+  onStartDryer: (o: Order, from: Ticket) => void;
 }) {
   const qc = useQueryClient();
   const now = useNow(1000);
@@ -230,7 +230,7 @@ function Body({
         <Button
           variant={state.kind === "running" ? "outline" : "default"}
           className="w-full"
-          onClick={() => onStartDryer(order)}
+          onClick={() => onStartDryer(order, ticket)}
         >
           Start a dryer for {order.customer_name}
         </Button>
@@ -319,7 +319,7 @@ export function TicketSheet({
   onClose: () => void;
   onHalted: (machineId: string) => void;
   onOpenOrder: (o: Order) => void;
-  onStartDryer: (o: Order) => void;
+  onStartDryer: (o: Order, from: Ticket) => void;
 }) {
   return (
     <Sheet open={ticket !== null && machine !== null} onOpenChange={(o) => !o && onClose()}>

@@ -280,6 +280,8 @@ export type Database = {
           dry_ext_unit_price: number;
           ends_at: string;
           ends_at_override: string | null;
+          cleared_at: string | null;
+          cleared_by: string | null;
           test_skipped: boolean;
           extra_dry_minutes: number;
           extra_spin_count: number;
@@ -477,6 +479,7 @@ export type Database = {
         Args: { p_from: string; p_to: string };
         Returns: { dow: number; hour: number; jobs: number }[];
       };
+      clear_machine: { Args: { p_ticket_id: string }; Returns: undefined };
       test_skip_machine: { Args: { p_machine_id: string }; Returns: undefined };
       take_machine_down: {
         Args: { p_machine_id: string; p_reason: E["outage_reason"]; p_note?: string };

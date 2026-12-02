@@ -36,10 +36,12 @@ function Body({
   machine,
   order,
   onClose,
+  onCreated,
 }: {
   machine: Machine;
   order: Order | null;
   onClose: () => void;
+  onCreated?: (() => void) | undefined;
 }) {
   const qc = useQueryClient();
   const prices = usePriceList();
@@ -109,6 +111,7 @@ function Body({
       ]);
       const end = new Date(Date.now() + (chosen?.default_minutes ?? 0) * 60_000);
       toast.success(`Started ${machine.label}, ends about ${formatTime(end.getTime())}`);
+      onCreated?.();
       onClose();
     },
     onError: (e: Error) => toast.error(e.message),
@@ -193,10 +196,12 @@ export function NewTicketDialog({
   machine,
   order = null,
   onClose,
+  onCreated,
 }: {
   machine: Machine | null;
   order?: Order | null; // preselects this customer (e.g. dryer for a finished wash)
   onClose: () => void;
+  onCreated?: (() => void) | undefined;
 }) {
   return (
     <Dialog open={machine !== null} onOpenChange={(o) => !o && onClose()}>
@@ -207,7 +212,15 @@ export function NewTicketDialog({
             {machine && `${machine.capacity_kg} kg ${machine.type === "wash" ? "washer" : "dryer"}`}
           </DialogDescription>
         </DialogHeader>
-        {machine && <Body key={machine.id} machine={machine} order={order} onClose={onClose} />}
+        {machine && (
+          <Body
+            key={machine.id}
+            machine={machine}
+            order={order}
+            onClose={onClose}
+            onCreated={onCreated}
+          />
+        )}
       </DialogContent>
     </Dialog>
   );

@@ -45,6 +45,7 @@ function Tile({
   onOpen,
   onOutage,
   onTestSkip,
+  onClear,
   outage,
   coolingUntil,
   customer,
@@ -53,6 +54,7 @@ function Tile({
   customer?: string | undefined;
   outage?: Outage | undefined; // why it is out of service
   onOutage: () => void;
+  onClear: (t: Ticket) => void; // finished job: take it off the machine, ticket stays open
   onTestSkip?: (() => void) | undefined; // test mode only: finish the running job in 3 s
   tickets: Ticket[]; // open tickets on this machine, newest first
   now: number;
@@ -162,9 +164,18 @@ function Tile({
         </button>
       )}
 
-      {!out && (!current || state?.kind === "done") && (
+      {!out && current && state?.kind === "done" && (
         <Button
           className="mt-auto h-11"
+          aria-label={`Clear ${machine.label}`}
+          onClick={() => onClear(current)}
+        >
+          Clear machine
+        </Button>
+      )}
+      {!out && (!current || state?.kind === "done") && (
+        <Button
+          className={cn("h-11", !current && "mt-auto")}
           variant={current ? "outline" : "default"}
           disabled={cooling}
           onClick={onStart}
@@ -213,7 +224,9 @@ function Group({
   outages,
   onOutage,
   onTestSkip,
+  onClear,
 }: {
+  onClear: (t: Ticket) => void;
   onTestSkip?: ((m: Machine) => void) | undefined;
   outages: Map<string, Outage>;
   onOutage: (m: Machine) => void;
@@ -241,6 +254,7 @@ function Group({
             customer={customerOf(ticketsBy.get(m.id)?.[0], customers)}
             outage={outages.get(m.id)}
             onOutage={() => onOutage(m)}
+            onClear={onClear}
             onTestSkip={
               onTestSkip && TEST_MACHINES.includes(m.label) ? () => onTestSkip(m) : undefined
             }
@@ -274,6 +288,18 @@ export function HomePage() {
     },
     onError: (e: Error) => toast.error(e.message),
   });
+  const clearMachine = useMutation({
+    mutationFn: async (t: Ticket) => {
+      const { error } = await supabase.rpc("clear_machine", { p_ticket_id: t.id });
+      if (error) throw error;
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries({ queryKey: ["open_tickets"] });
+    },
+    onError: (e: Error) => toast.error(e.message),
+  });
+  // The job a dryer is being started from; it is cleared once the dryer is running.
+  const [dryFrom, setDryFrom] = useState<Ticket | null>(null);
   const onTestSkip = testMode.data === true ? (m: Machine) => testSkip.mutate(m) : undefined;
   const [outageFor, setOutageFor] = useState<Machine | null>(null);
   const [starting, setStarting] = useState<Machine | null>(null);
@@ -289,7 +315,7 @@ export function HomePage() {
   const active = (machines.data ?? []).filter((m) => m.active);
   const ticketsBy = new Map<string, Ticket[]>();
   for (const t of [...(open.data ?? [])].sort((a, b) => b.started_at.localeCompare(a.started_at))) {
-    if (!t.machine_id) continue;
+    if (!t.machine_id || t.cleared_at) continue; // cleared jobs are off the machine
     ticketsBy.set(t.machine_id, [...(ticketsBy.get(t.machine_id) ?? []), t]);
   }
   const freeDryers = active.filter(
@@ -353,6 +379,7 @@ export function HomePage() {
         outages={outages}
         onOutage={setOutageFor}
         onTestSkip={onTestSkip}
+        onClear={(t) => clearMachine.mutate(t)}
         onStart={setStarting}
         onOpen={setViewing}
       />
@@ -366,6 +393,7 @@ export function HomePage() {
         outages={outages}
         onOutage={setOutageFor}
         onTestSkip={onTestSkip}
+        onClear={(t) => clearMachine.mutate(t)}
         onStart={setStarting}
         onOpen={setViewing}
       />
@@ -373,15 +401,23 @@ export function HomePage() {
       <NewTicketDialog
         machine={starting}
         order={startingFor}
+        onCreated={() => {
+          if (dryFrom && runState(dryFrom, Date.now()).kind === "done")
+            clearMachine.mutate(dryFrom);
+        }}
         onClose={() => {
           setStarting(null);
           setStartingFor(null);
+          setDryFrom(null);
         }}
       />
       <DryerPicker
         order={dryFor}
         dryers={freeDryers}
-        onClose={() => setDryFor(null)}
+        onClose={() => {
+          setDryFor(null);
+          setDryFrom(null);
+        }}
         onPick={(m) => {
           setStartingFor(dryFor);
           setDryFor(null);
@@ -397,8 +433,9 @@ export function HomePage() {
           setViewing(null);
           setPaying(o);
         }}
-        onStartDryer={(o) => {
+        onStartDryer={(o, from) => {
           setViewing(null);
+          setDryFrom(from);
           setDryFor(o);
         }}
         onHalted={(id) => setCooling((c) => ({ ...c, [id]: Date.now() + HALT_COOLDOWN_MS }))}

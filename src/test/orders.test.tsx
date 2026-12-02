@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { RouterProvider, createMemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -169,6 +169,29 @@ describe("Orders", () => {
       p_fabcon_qty: 0,
       p_order_id: 45_000_000_001,
     });
+    // the finished washer is cleared once the dryer is going; its ticket stays open
+    await waitFor(() =>
+      expect(supabaseMock.rpc).toHaveBeenCalledWith("clear_machine", { p_ticket_id: "t1" }),
+    );
+  });
+
+  it("clears a finished machine from its tile without closing the ticket", async () => {
+    const user = userEvent.setup();
+    setup([job("t1", "m2", "clean", -3, 80)]);
+    await user.click(await screen.findByRole("button", { name: "Clear W2" }));
+    expect(supabaseMock.rpc).toHaveBeenCalledWith("clear_machine", { p_ticket_id: "t1" });
+    expect(supabaseMock.rpc).not.toHaveBeenCalledWith("pay_order", expect.anything());
+  });
+
+  it("shows a cleared job's machine as free, and offers no Clear on a running one", async () => {
+    setup([
+      { ...job("t1", "m2", "clean", -3, 80), cleared_at: minutes(-1) } as never,
+      job("t3", "m4", "clean", 20, 80),
+    ]);
+    await screen.findByRole("button", { name: "Open ticket on W3" });
+    expect(screen.queryByRole("button", { name: "Open ticket on W2" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear W2" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear W3" })).not.toBeInTheDocument();
   });
 
   it("offers no dryer shortcut on a dryer's own ticket", async () => {
