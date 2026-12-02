@@ -1,23 +1,71 @@
-import { WashingMachine } from "lucide-react";
-import { NavLink, Outlet } from "react-router";
+import { ChevronDown, CircleUser, WashingMachine } from "lucide-react";
+import { Link, NavLink, Outlet, useLocation } from "react-router";
 
 import { ThemeToggle } from "@/components/theme-toggle";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useAuth } from "@/lib/auth";
 import { useProfile, type Profile } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
-const adminLinks = [
-  { to: "/eod", label: "End of day" },
-  { to: "/trends", label: "Trends" },
-  { to: "/history", label: "Tickets" },
-  { to: "/machines", label: "Machines" },
-  { to: "/prices", label: "Prices" },
-  { to: "/inventory", label: "Inventory" },
-  { to: "/users", label: "Users" },
-  { to: "/settings", label: "Settings" },
+const groups = [
+  {
+    label: "Reports",
+    links: [
+      { to: "/eod", label: "End of day" },
+      { to: "/trends", label: "Trends" },
+      { to: "/history", label: "Tickets" },
+    ],
+  },
+  {
+    label: "Manage",
+    links: [
+      { to: "/machines", label: "Machines" },
+      { to: "/prices", label: "Prices" },
+      { to: "/inventory", label: "Inventory" },
+      { to: "/users", label: "Users" },
+      { to: "/settings", label: "Settings" },
+    ],
+  },
 ];
+
+const navClass = (active: boolean) =>
+  cn(
+    "inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
+    active
+      ? "bg-primary text-primary-foreground"
+      : "text-muted-foreground hover:bg-muted hover:text-foreground",
+  );
+
+/** A menu of related pages. Lit up while one of its pages is open. */
+function NavMenu({ label, links }: { label: string; links: { to: string; label: string }[] }) {
+  const { pathname } = useLocation();
+  const active = links.some((l) => pathname === l.to || pathname.startsWith(`${l.to}/`));
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger className={navClass(active)} aria-current={active ? "page" : undefined}>
+        {label}
+        <ChevronDown className="size-3.5" aria-hidden />
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="min-w-44">
+        {links.map((l) => (
+          <DropdownMenuItem key={l.to} asChild>
+            <Link to={l.to} className={cn(pathname === l.to && "font-semibold")}>
+              {l.label}
+            </Link>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
 
 function Centered({ children }: { children: React.ReactNode }) {
   return (
@@ -57,12 +105,6 @@ export function AppShell() {
     );
   }
 
-  const links = [
-    { to: "/", label: "Floor" },
-    { to: "/tickets", label: "Today" },
-    ...(me.role === "admin" ? adminLinks : []),
-  ];
-
   return (
     <div className="min-h-screen bg-muted/30">
       <header className="sticky top-0 z-10 border-b bg-background">
@@ -73,32 +115,34 @@ export function AppShell() {
             </span>
             <span className="hidden sm:inline">Laundromat</span>
           </div>
-          <nav aria-label="Main" className="-mx-1 flex flex-1 gap-1 overflow-x-auto px-1">
-            {links.map((l) => (
-              <NavLink
-                key={l.to}
-                to={l.to}
-                end={l.to === "/"}
-                className={({ isActive }) =>
-                  cn(
-                    "whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium transition-colors",
-                    isActive
-                      ? "bg-primary text-primary-foreground"
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground",
-                  )
-                }
-              >
-                {l.label}
-              </NavLink>
-            ))}
+          <nav aria-label="Main" className="flex flex-1 items-center gap-1">
+            <NavLink to="/" end className={({ isActive }) => navClass(isActive)}>
+              Floor
+            </NavLink>
+            <NavLink to="/tickets" className={({ isActive }) => navClass(isActive)}>
+              Today
+            </NavLink>
+            {me.role === "admin" && groups.map((g) => <NavMenu key={g.label} {...g} />)}
           </nav>
-          <div className="flex items-center gap-2">
-            <span className="hidden text-sm md:inline">{me.display_name}</span>
+          <div className="flex items-center gap-1">
             <ThemeToggle />
-            <Badge variant={me.role === "admin" ? "default" : "secondary"}>{me.role}</Badge>
-            <Button variant="ghost" size="sm" onClick={() => void signOut()}>
-              Sign out
-            </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" aria-label="Account" className="gap-2">
+                  <CircleUser className="size-4" aria-hidden />
+                  <span className="hidden max-w-32 truncate md:inline">{me.display_name}</span>
+                  <ChevronDown className="size-3.5" aria-hidden />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-48">
+                <DropdownMenuLabel className="font-normal">
+                  <span className="block font-medium">{me.display_name}</span>
+                  <span className="block text-xs capitalize text-muted-foreground">{me.role}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onSelect={() => void signOut()}>Sign out</DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
       </header>

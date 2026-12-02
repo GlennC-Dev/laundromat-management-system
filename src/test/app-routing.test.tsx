@@ -1,11 +1,12 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import userEvent from "@testing-library/user-event";
 import { render, screen } from "@testing-library/react";
 import { RouterProvider, createMemoryRouter } from "react-router";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthProvider } from "@/lib/auth";
 import { routes } from "@/router";
-import { authMock, dbMock, fakeSession, setProfile } from "./supabase-mock";
+import { authMock, dbMock, fakeSession, setProfile, supabaseMock } from "./supabase-mock";
 
 vi.mock("@/lib/supabase", async () => {
   const { supabaseMock } = await import("./supabase-mock");
@@ -42,7 +43,9 @@ describe("App routing", () => {
     renderAt("/");
 
     expect(await screen.findByRole("heading", { name: "Floor board" })).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Users" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Manage" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Reports" })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Today" })).toBeInTheDocument();
   });
 
   it("shows admins the setup menu", async () => {
@@ -50,8 +53,27 @@ describe("App routing", () => {
     setProfile("admin");
     renderAt("/");
 
-    expect(await screen.findByRole("link", { name: "Users" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Machines" })).toBeInTheDocument();
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Manage" }));
+    expect(await screen.findByRole("menuitem", { name: "Users" })).toHaveAttribute(
+      "href",
+      "/users",
+    );
+    expect(screen.getByRole("menuitem", { name: "Machines" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await user.click(screen.getByRole("button", { name: "Reports" }));
+    expect(await screen.findByRole("menuitem", { name: "Trends" })).toBeInTheDocument();
+  });
+
+  it("shows who is signed in and signs out from the account menu", async () => {
+    authMock.session = fakeSession("boss@example.com");
+    setProfile("admin");
+    renderAt("/");
+
+    const user = userEvent.setup();
+    await user.click(await screen.findByRole("button", { name: "Account" }));
+    await user.click(await screen.findByRole("menuitem", { name: "Sign out" }));
+    expect(supabaseMock.auth.signOut).toHaveBeenCalled();
   });
 
   it("tells a deactivated user they have no access", async () => {
