@@ -14,9 +14,10 @@ export function useMachines() {
     queryKey: ["machines"],
     refetchInterval: 30_000,
     queryFn: async () => {
-      const { data, error } = await supabase.from("machines").select("*").order("label");
+      const { data, error } = await supabase.from("machines").select("*");
       if (error) throw error;
-      return data;
+      // W2 before W10: sort the numbers as numbers, which the database's text ordering cannot.
+      return [...data].sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true }));
     },
   });
 }

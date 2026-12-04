@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laundromat Management System · Glenn</title>
+    <meta
+      name="description"
+      content="A single-shop laundromat system that runs the floor and explains the business: tickets, machines, end-of-day reports and trends, with the rules enforced in Postgres."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Laundromat Management System" />
+    <meta
+      property="og:description"
+      content="Runs the floor, explains the business. Business rules live in Postgres; every chart has a table behind it."
+    />
+    <meta property="og:image" content="media/floor.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F2F0FA" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      // Theme before first paint: saved choice, else the device setting.
+      (function () {
+        try {
+          var t = localStorage.getItem("showcase-theme");
+          var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+          if (dark) document.documentElement.classList.add("dark");
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#top" aria-label="Laundromat Management System, top">
+          <img src="favicon.svg" alt="" width="28" height="28" />
+          <span>Laundromat&nbsp;MS</span>
+        </a>
+        <nav class="acts" aria-label="Sections">
+          <a href="#owner" data-act="owner">For shop owners</a>
+          <a href="#builder" data-act="builder">Under the hood</a>
+        </nav>
+        <div class="nav-end">
+          <span class="soon-pill" title="A live demo is on the way"><i aria-hidden="true"></i>Demo soon</span>
+          <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+            <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+            <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- HERO -->
+      <section class="hero" id="top">
+        <div class="blob b1" aria-hidden="true"></div>
+        <div class="blob b2" aria-hidden="true"></div>
+        <div class="wrap hero-in">
+          <div class="hero-copy">
+            <p class="eyebrow">Single-shop laundromat operations</p>
+            <h1>A laundromat that <em>knows its own numbers.</em></h1>
+            <p class="lede">
+              One system that runs the floor in the moment, and explains the business afterwards: every ticket,
+              machine and peso, turned into reports an owner can decide from.
+            </p>
+            <div class="cta-row">
+              <span class="cta cta-soon" role="note"><i aria-hidden="true"></i>Live demo link coming soon</span>
+              <a class="link-arrow" href="https://github.com/GlennC-Dev/laundromat-management-system">Read the source <span aria-hidden="true">↗</span></a>
+            </div>
+            <ul class="chips" aria-label="At a glance">
+              <li><b data-count="4662">0</b> machine jobs</li>
+              <li><b data-count="60">0</b> days of demo history</li>
+              <li><b data-count="14">0</b> machines</li>
+            </ul>
+          </div>
+          <figure class="frame hero-frame">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <video class="clip" muted loop playsinline preload="metadata" poster="media/floor.jpg" aria-label="Screen recording of the floor board: starting a wash for a new customer, then starting a dryer from a finished wash, which clears the washer.">
+              <source src="media/floor.webm" type="video/webm" />
+              <source src="media/floor.mp4" type="video/mp4" />
+            </video>
+            <figcaption>The floor board, recorded from the real app.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- ACT 1 -->
+      <section class="act" id="owner" data-act-section="owner">
+        <div class="wrap">
+          <p class="act-tag"><span>Act one</span> For the shop owner</p>
+
+          <div class="split reveal">
+            <div class="copy">
+              <h2>Run the floor without thinking about the software.</h2>
+              <p>
+                An attendant starts a ticket in a few taps. When a wash finishes, the same customer goes straight to a
+                dryer, and the washer is freed the moment the dryer starts. Payment stays open until the customer
+                collects, and it is taken once for the whole order.
+              </p>
+              <ol class="steps">
+                <li><b>Ticket in seconds.</b> Customer, cycle, detergent and fabric conditioner on one screen. Prices are copied onto the ticket, so a later price change never rewrites a sale.</li>
+                <li><b>Wash to dry, no retyping.</b> “Start a dryer for Maria” picks the free dryers and carries her details across.</li>
+                <li><b>Clear the machine, keep the ticket.</b> The laundry is out, the machine is free, the bill stays open.</li>
+              </ol>
+            </div>
+            <figure class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <video class="clip" muted loop playsinline preload="none" poster="media/floor.jpg" aria-label="Screen recording of the floor board flow.">
+                <source src="media/floor.webm" type="video/webm" />
+                <source src="media/floor.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </div>
+
+          <div class="split flip reveal">
+            <figure class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <video class="clip" muted loop playsinline preload="none" poster="media/reports.jpg" aria-label="Screen recording of the End of day report and the Trends page, including hovering the busiest-hours grid.">
+                <source src="media/reports.webm" type="video/webm" />
+                <source src="media/reports.mp4" type="video/mp4" />
+              </video>
+            </figure>
+            <div class="copy">
+              <h2>Then see what the shop is really doing.</h2>
+              <p>
+                An end-of-day report that reconciles the till, and a trends page that answers the questions an owner
+                actually asks: which day is busiest, which machines earn their keep, and where each week's money went.
+                Every chart has a table behind it.
+              </p>
+            </div>
+          </div>
+
+          <div class="insights reveal" aria-labelledby="ins-h">
+            <h3 id="ins-h">What 60 days of demo data tells the owner</h3>
+            <div class="kpis">
+              <div class="kpi"><span class="k-n">₱<b data-count="410637">0</b></span><span class="k-l">revenue, 60 days</span></div>
+              <div class="kpi"><span class="k-n">₱<b data-count="6844">0</b></span><span class="k-l">average day</span></div>
+              <div class="kpi"><span class="k-n"><b data-count="66">0</b>%</span><span class="k-l">operating margin</span></div>
+              <div class="kpi"><span class="k-n"><b data-count="4662">0</b></span><span class="k-l">machine jobs</span></div>
+            </div>
+
+            <div class="insight-grid">
+              <article class="card">
+                <h4>Saturday earns <em>1.8×</em> a Tuesday</h4>
+                <p>Average revenue by weekday. Weekends are where staffing matters; Tuesday is where a promotion would help.</p>
+                <figure class="bars" role="img" aria-label="Average revenue by weekday: Monday 5,958; Tuesday 5,139; Wednesday 5,606; Thursday 6,048; Friday 7,346; Saturday 9,076; Sunday 8,950 pesos.">
+                  <div class="bar" style="--v: 65.6%"><span>Mon</span><i></i><b>5,958</b></div>
+                  <div class="bar" style="--v: 56.6%"><span>Tue</span><i></i><b>5,139</b></div>
+                  <div class="bar" style="--v: 61.8%"><span>Wed</span><i></i><b>5,606</b></div>
+                  <div class="bar" style="--v: 66.6%"><span>Thu</span><i></i><b>6,048</b></div>
+                  <div class="bar" style="--v: 80.9%"><span>Fri</span><i></i><b>7,346</b></div>
+                  <div class="bar peak" style="--v: 100%"><span>Sat</span><i></i><b>9,076</b></div>
+                  <div class="bar" style="--v: 98.6%"><span>Sun</span><i></i><b>8,950</b></div>
+                </figure>
+              </article>
+              <article class="card">
+                <h4>Dryers work <em>2.1×</em> harder than washers</h4>
+                <p>Dryers run about 47% of opening hours against 22% for washers. The dryers fill up first, so that is where extra capacity pays off.</p>
+                <div class="meter-pair">
+                  <div class="meter"><span>Washers</span><div><i style="--v: 21.8%"></i></div><b>22%</b></div>
+                  <div class="meter"><span>Dryers</span><div><i class="hot" style="--v: 46.8%"></i></div><b>47%</b></div>
+                </div>
+              </article>
+              <article class="card">
+                <h4>The numbers flag themselves</h4>
+                <p>Payments that don't match a total, references used twice, tickets left unpaid: 230 flags across the demo history, listed on the day they happen instead of found at month end.</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="split reveal">
+            <div class="copy">
+              <h2>Controls that protect the till.</h2>
+              <p>
+                Mistakes and breakdowns are handled by rules, not good intentions. A wrong start can be halted in the
+                first minute with a reason. A machine can only be taken out of service for a recorded reason, and a
+                staff member needs an admin's approval to do it. Voids are logged with who and why, and a paid ticket
+                is locked.
+              </p>
+            </div>
+            <figure class="frame">
+              <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <video class="clip" muted loop playsinline preload="none" poster="media/control.jpg" aria-label="Screen recording of halting a job, taking a washer out of service as broken with a note, and switching between light and dark mode.">
+                <source src="media/control.webm" type="video/webm" />
+                <source src="media/control.mp4" type="video/mp4" />
+              </video>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACT 2 -->
+      <section class="act act-dark" id="builder" data-act-section="builder">
+        <div class="wrap">
+          <p class="act-tag"><span>Act two</span> For the hiring team</p>
+          <div class="reveal">
+            <h2 class="big">The interesting part is underneath.</h2>
+            <p class="lede wide">
+              The screens are the visible tenth. The rest is a data model where the business rules are enforced by
+              the database, a staging and mart layer that turns wide tickets into clean daily facts, and tests at both
+              ends. Tap a stage to see what it does.
+            </p>
+          </div>
+
+          <div class="flow reveal" role="group" aria-label="Data flow, tap a stage">
+            <button class="node active" data-node="floor" type="button"><small>1 · App</small>Floor and admin pages</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="node" data-node="rpc" type="button"><small>2 · Gate</small>Security-definer functions</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="node" data-node="core" type="button"><small>3 · Truth</small>Tickets, orders, payments</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="node" data-node="stg" type="button"><small>4 · Staging</small>stg_ views</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="node" data-node="mart" type="button"><small>5 · Marts</small>mart_ views</button>
+            <span class="arrow" aria-hidden="true"></span>
+            <button class="node" data-node="reports" type="button"><small>6 · Reports</small>End of day and Trends</button>
+          </div>
+          <div class="flow-side reveal">
+            <button class="node side" data-node="dq" type="button"><small>Branch off staging</small>dq_ data-quality views</button>
+            <button class="node side" data-node="rls" type="button"><small>Under everything</small>Roles and row-level security</button>
+          </div>
+          <div class="detail reveal" id="detail" role="status" aria-live="polite"></div>
+
+          <div class="stats reveal" aria-label="The system in numbers">
+            <div><b data-count="17">0</b><span>migrations</span></div>
+            <div><b data-count="34">0</b><span>database functions</span></div>
+            <div><b data-count="12">0</b><span>triggers</span></div>
+            <div><b data-count="15">0</b><span>access policies</span></div>
+            <div><b data-count="61">0</b><span>constraints</span></div>
+            <div><b data-count="272">0</b><span>database test assertions</span></div>
+            <div><b data-count="74">0</b><span>interface tests</span></div>
+          </div>
+
+          <h3 class="sub reveal">Decisions I'd defend</h3>
+          <div class="decisions">
+            <article class="card reveal">
+              <span class="num">01</span>
+              <h4>Rules live in the database, not the screens</h4>
+              <p>A busy machine can't be started, a customer can't have two open orders, and a closed order refuses new work, because Postgres says no whichever client asks. The interface calls the rules; it doesn't re-implement them.</p>
+            </article>
+            <article class="card reveal">
+              <span class="num">02</span>
+              <h4>History never gets rewritten</h4>
+              <p>Prices are effective-dated and copied onto each ticket, and utility rates are effective-dated too. Change tomorrow's price and last month's revenue stays exactly what it was.</p>
+            </article>
+            <article class="card reveal">
+              <span class="num">03</span>
+              <h4>Money moves through one door</h4>
+              <p>The API has no write access to tickets or payments. Everything goes through a small set of functions that check the role, the state and the rule, then write an audit row.</p>
+            </article>
+            <article class="card reveal">
+              <span class="num">04</span>
+              <h4>Raw tickets to modelled facts</h4>
+              <p>Wide ticket rows are staged, then rolled into daily operations, finance and per-machine marts. The report pages only read marts, so every number on screen traces to a view you can query.</p>
+            </article>
+            <article class="card reveal">
+              <span class="num">05</span>
+              <h4>Flag problems, don't block people</h4>
+              <p>A payment that doesn't match its total or a reference used twice is surfaced for review rather than stopping the counter. The data-quality views feed the “Needs a look” list.</p>
+            </article>
+            <article class="card reveal">
+              <span class="num">06</span>
+              <h4>Charts that earn their place</h4>
+              <p>One axis per chart, a table behind each one, and a colour palette checked by script for colour-blind separation and contrast in both light and dark.</p>
+            </article>
+          </div>
+
+          <div class="stack reveal">
+            <h3 class="sub">Built with</h3>
+            <ul class="tags">
+              <li>React 19</li><li>TypeScript</li><li>Vite</li><li>Tailwind 4</li><li>shadcn/ui</li><li>TanStack Query</li><li>Recharts</li>
+              <li>Supabase</li><li>Postgres 16</li><li>PostgREST</li><li>Edge Functions</li><li>pgTAP</li><li>Vitest</li><li>GitHub Actions</li>
+            </ul>
+            <p class="small">
+              CI runs the type check, lint, tests and the database suite on every push, then deploys migrations and
+              functions only when they pass. Next on the list: forecasting on the mart layer, and multiple branches.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-in">
+        <p>All figures and customers shown are fictional demo data generated for this showcase.</p>
+        <p><a href="https://github.com/GlennC-Dev/laundromat-management-system">Source on GitHub ↗</a> · Built by Glenn</p>
+      </div>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
