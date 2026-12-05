@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Laundromat Management System · Glenn</title>
 <meta name="description" content="Management software for owner-run laundromats: the attendant runs tickets, machines and payments from one screen, and the owner gets the till, the busy hours and the numbers behind them." />
-<meta name="theme-color" content="#f4f4f5" />
+<meta name="theme-color" content="#f4f4f3" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -46,14 +46,16 @@
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="wrap">
-    <h1>Run the floor. Read the shop.</h1>
+    <span class="bub" style="--l:6%;--s:34px;--d:14s;--w:0s"></span><span class="bub" style="--l:18%;--s:18px;--d:11s;--w:3s"></span><span class="bub" style="--l:44%;--s:56px;--d:18s;--w:1s"></span><span class="bub" style="--l:63%;--s:24px;--d:12s;--w:6s"></span><span class="bub" style="--l:78%;--s:42px;--d:16s;--w:2s"></span><span class="bub" style="--l:92%;--s:20px;--d:10s;--w:8s"></span>
+    <h1>Run the floor. <mark>Read the shop.</mark></h1>
     <div class="hero-grid">
       <div>
         <p class="lede">Management software for an owner-run laundromat. The attendant starts tickets, tracks machines and takes payment on one screen. The owner gets the till, the busy hours and the numbers behind them.</p>
         <a class="btn" href="#faq-demo"><i></i>Live demo link coming soon</a>
         <p class="for"><b>Built for</b> single-shop owners and the attendants who run the counter. Works in any browser, on a phone, tablet or the counter PC.</p>
       </div>
-      <figure class="shot">
+      <figure class="shot hero-fig">
+        <span class="sticker s1"><b>W1 · done</b>Maria's wash is ready</span><span class="sticker s2"><b>Till</b>−₱10.00 flagged today</span>
         <div class="stage">
           <video class="clip" muted loop playsinline preload="metadata" poster="media/floor.jpg" aria-label="Screen recording of the floor board: starting a wash for a customer, then starting a dryer from the finished wash, which clears the washer.">
             <source src="media/floor.webm" type="video/webm" /><source src="media/floor.mp4" type="video/mp4" />
@@ -65,11 +67,13 @@
   </div>
 </div>
 
+<div class="ticker" aria-hidden="true"><div class="track"><span>W1 done · 8 min ago</span><span>Dryer D1 started for Maria</span><span>Till reconciled · ₱5,160.00</span><span>Saturday ₱9,076 vs Tuesday ₱5,139</span><span>Halted in the first minute: wrong cycle</span><span>Paid vs total −₱10.00 flagged</span><span>W1 done · 8 min ago</span><span>Dryer D1 started for Maria</span><span>Till reconciled · ₱5,160.00</span><span>Saturday ₱9,076 vs Tuesday ₱5,139</span><span>Halted in the first minute: wrong cycle</span><span>Paid vs total −₱10.00 flagged</span></div></div>
+
 <!-- PROBLEM -->
 <section id="problem">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2>The shop runs on memory and a calculator at closing time.</h2>
+      <h2>The shop runs on memory and a <mark>calculator</mark> at closing time.</h2>
       <p class="lede">If you own a laundromat, none of this is news. It is the daily friction that eats margin without ever showing up as a line item.</p>
     </div>
     <div class="pains">
@@ -102,7 +106,7 @@
 <section id="features">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2>One system for the counter and the owner's desk.</h2>
+      <h2>One system for the counter and the <mark>owner's desk.</mark></h2>
       <p class="lede">The same tickets that run the floor are the numbers the owner reads. Nothing is typed twice.</p>
     </div>
 
@@ -143,13 +147,13 @@
       <div class="stage vis">
         <svg class="ptl" viewBox="0 0 520 210" role="img" aria-label="Example: the wash price rises from 60 to 70 pesos on December 1. A ticket from November 28 keeps 60 and a ticket from December 2 uses 70.">
           <text x="0" y="16" class="dim">WASH 8 KG · PRICE OVER TIME (example)</text>
-          <path d="M10 110 H250 V70 H510" fill="none" stroke="#7b5cff" stroke-width="4" stroke-linejoin="round"/>
-          <circle cx="250" cy="110" r="6" fill="#ff7eb3" stroke="#1b1830" stroke-width="2"/><circle cx="250" cy="70" r="6" fill="#ff7eb3" stroke="#1b1830" stroke-width="2"/>
+          <path d="M10 110 H250 V70 H510" fill="none" class="ln" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="250" cy="110" r="6" class="pt"/><circle cx="250" cy="70" r="6" class="pt"/>
           <text x="10" y="132">₱60</text><text x="270" y="62">₱70 from Dec 1</text>
-          <line x1="140" y1="110" x2="140" y2="160" stroke="#7b5cff" stroke-width="2" stroke-dasharray="4 4"/>
-          <rect x="60" y="160" width="160" height="40" rx="5" fill="#fbfaff" stroke="#7b5cff"/><text x="72" y="177">Ticket · Nov 28</text><text x="72" y="192">keeps ₱60</text>
-          <line x1="400" y1="70" x2="400" y2="160" stroke="#7b5cff" stroke-width="2" stroke-dasharray="4 4"/>
-          <rect x="320" y="160" width="160" height="40" rx="5" fill="#fbfaff" stroke="#7b5cff"/><text x="332" y="177">Ticket · Dec 2</text><text x="332" y="192">uses ₱70</text>
+          <line x1="140" y1="110" x2="140" y2="160" class="ln" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="60" y="160" width="160" height="40" rx="5" class="bx"/><text x="72" y="177">Ticket · Nov 28</text><text x="72" y="192">keeps ₱60</text>
+          <line x1="400" y1="70" x2="400" y2="160" class="ln" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="320" y="160" width="160" height="40" rx="5" class="bx"/><text x="332" y="177">Ticket · Dec 2</text><text x="332" y="192">uses ₱70</text>
         </svg>
       </div>
     </article>
@@ -321,7 +325,7 @@
 <!-- FAQ -->
 <section id="faq">
   <div class="wrap">
-    <div class="sec-head rv"><h2>Questions owners ask</h2><p class="lede">Short answers. If yours isn't here, the source is open.</p></div>
+    <div class="sec-head rv"><h2>Questions owners <mark>ask</mark></h2><p class="lede">Short answers. If yours isn't here, the source is open.</p></div>
     <div class="faq">
       <details id="faq-demo"><summary>Can I try it?</summary><p>A live demo link is coming soon. It will run on generated data, so you can click anything without touching a real shop. This page's clips are recorded from the same app.</p></details>
       <details><summary>Is this a finished product?</summary><p>It is a portfolio project first, built to the standard of a deployable one: tests, migrations, role checks and a deployment pipeline. It runs one shop today.</p></details>
@@ -334,7 +338,7 @@
       <details><summary>Is the data on this page real?</summary><p>No. Every customer, ticket and peso shown is generated for the demo: 60 days of history across 14 machines.</p></details>
     </div>
     <div class="close" style="margin-top:clamp(48px,6vw,88px)">
-      <h2>See it run your shop.</h2>
+      <h2>See it run <mark>your shop.</mark></h2>
       <a class="btn" href="#faq-demo"><i></i>Live demo link coming soon</a>
     </div>
   </div>
