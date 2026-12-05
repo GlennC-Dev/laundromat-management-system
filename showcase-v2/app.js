@@ -9,7 +9,7 @@
     root.classList.toggle("is-dark", dark);
     tb.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     var m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute("content", dark ? "#121110" : "#f4f4f3");
+    if (m) m.setAttribute("content", dark ? "#0b0614" : "#f2f0fa");
   }
   tb.addEventListener("click", function () {
     var dark = root.getAttribute("data-theme") !== "dark";
