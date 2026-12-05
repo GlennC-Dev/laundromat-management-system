@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Laundromat Management System · Glenn</title>
+<meta name="description" content="Management software for owner-run laundromats: the attendant runs tickets, machines and payments from one screen, and the owner gets the till, the busy hours and the numbers behind them." />
+<meta name="theme-color" content="#f4f4f5" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    var d = document.documentElement;
+    try {
+      var t = localStorage.getItem("showcase2-theme");
+      var dark = t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      d.setAttribute("data-theme", dark ? "dark" : "light");
+      if (dark) d.classList.add("is-dark");
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="#top">Laundromat MS</a>
+    <nav aria-label="Sections">
+      <a href="#problem">The problem</a>
+      <a href="#features">What it does</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Switch to dark mode">
+      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <h1>Run the floor. Read the shop.</h1>
+    <div class="hero-grid">
+      <div>
+        <p class="lede">Management software for an owner-run laundromat. The attendant starts tickets, tracks machines and takes payment on one screen. The owner gets the till, the busy hours and the numbers behind them.</p>
+        <a class="btn" href="#faq-demo"><i></i>Live demo link coming soon</a>
+        <p class="for"><b>Built for</b> single-shop owners and the attendants who run the counter. Works in any browser, on a phone, tablet or the counter PC.</p>
+      </div>
+      <figure class="shot">
+        <div class="stage">
+          <video class="clip" muted loop playsinline preload="metadata" poster="media/floor.jpg" aria-label="Screen recording of the floor board: starting a wash for a customer, then starting a dryer from the finished wash, which clears the washer.">
+            <source src="media/floor.webm" type="video/webm" /><source src="media/floor.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>The floor board, recorded from the real app. Demo data.</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>The shop runs on memory and a calculator at closing time.</h2>
+      <p class="lede">If you own a laundromat, none of this is news. It is the daily friction that eats margin without ever showing up as a line item.</p>
+    </div>
+    <div class="pains">
+      <article class="pain rv">
+        <h3>Which dryer is free in four minutes?</h3>
+        <p>You walk over and look. Finished loads sit wet in the drum, customers wait at the counter, and a regular gives up and goes next door.</p>
+        <p class="cost">Cost: attendant steps, idle machines, lost walk-ins.</p>
+      </article>
+      <article class="pain rv">
+        <h3>The till is ten pesos off and nobody knows why.</h3>
+        <p>Cash, GCash, Maya, bank transfers and cards get added up by hand at closing. A wrong change, a missed charge and a typo all look the same.</p>
+        <p class="cost">Cost: an hour a night, and a shrug where an answer should be.</p>
+      </article>
+      <article class="pain rv">
+        <h3>Saturdays feel busy. How busy?</h3>
+        <p>A second attendant? A Tuesday promotion? More dryers? Without numbers you decide on instinct, and instinct can't tell you what an idle machine costs.</p>
+        <p class="cost">Cost: staffing and capacity decisions made blind.</p>
+      </article>
+    </div>
+    <div class="costbar rv" role="group" aria-label="What invisible numbers look like in the demo shop">
+      <div><span class="n">₱3,937</span><p>between an average Saturday (₱9,076) and an average Tuesday (₱5,139).</p></div>
+      <div><span class="n">78%</span><p>of washer hours earned nothing, while dryers ran at 47% of opening hours.</p></div>
+      <div><span class="n">230</span><p>slips caught in 60 days: payments that don't match, references used twice, tickets left unpaid.</p></div>
+    </div>
+    <p class="fine">Figures come from the demo shop: 60 days of generated history, 14 machines, no real customers.</p>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>One system for the counter and the owner's desk.</h2>
+      <p class="lede">The same tickets that run the floor are the numbers the owner reads. Nothing is typed twice.</p>
+    </div>
+
+    <article class="feat rv">
+      <div class="copy">
+        <h3>See every machine at a glance</h3>
+        <p>One board shows each washer and dryer as free, running with a live countdown, or finished and waiting to be emptied.</p>
+        <p class="benefit"><span>Benefit</span>No more walking the floor to check. Finished loads get emptied sooner.</p>
+      </div>
+      <div class="stage vis">
+        <div class="tiles" id="board" aria-label="Live board of eight machines (animated example)"></div>
+        <p class="vcap">Animated example: timers count down, then flag done.</p>
+      </div>
+    </article>
+
+    <article class="feat flip rv">
+      <div class="stage vis">
+        <div class="hand" aria-label="Animation: a finished washer is cleared when the dryer starts">
+          <div class="slot"><div class="tile done w-done"><b>W1 <span class="st">Done</span></b>Maria Santos<br />Warm wash · 8 kg<div class="bar"><i></i></div></div><div class="tile free w-free"><b>W1 <span class="st">Free</span></b>Ready for the next load<div class="bar"><i></i></div></div></div>
+          <div class="arrow" aria-hidden="true">→</div>
+          <div class="slot"><div class="tile free d-free"><b>D1 <span class="st">Free</span></b>Dryer · 12 kg<div class="bar"><i></i></div></div><div class="tile run d-run"><b>D1 <span class="st">Running</span></b>Maria Santos<br />Dry · 40 min<div class="bar"><i style="width:18%"></i></div></div></div>
+        </div>
+        <p class="hand-cta"><span>Start dryer for Maria</span>one tap, details carried over</p>
+      </div>
+      <div class="copy">
+        <h3>Wash to dryer in one tap</h3>
+        <p>Start a dryer from a finished wash and the customer's details come along. The washer frees itself at that moment.</p>
+        <p class="benefit"><span>Benefit</span>Faster handoffs, no retyping, and the washer is never left marked busy by mistake.</p>
+      </div>
+    </article>
+
+    <article class="feat rv">
+      <div class="copy">
+        <h3>Prices that stay put on old tickets</h3>
+        <p>Every price has a start date and is copied onto each ticket when it is made. Raise the wash price tomorrow and last month stays exactly as it was.</p>
+        <p class="benefit"><span>Benefit</span>Reports never shift under you, and you can change prices without fear.</p>
+      </div>
+      <div class="stage vis">
+        <svg class="ptl" viewBox="0 0 520 210" role="img" aria-label="Example: the wash price rises from 60 to 70 pesos on December 1. A ticket from November 28 keeps 60 and a ticket from December 2 uses 70.">
+          <text x="0" y="16" class="dim">WASH 8 KG · PRICE OVER TIME (example)</text>
+          <path d="M10 110 H250 V70 H510" fill="none" stroke="#7b5cff" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="250" cy="110" r="6" fill="#ff7eb3" stroke="#1b1830" stroke-width="2"/><circle cx="250" cy="70" r="6" fill="#ff7eb3" stroke="#1b1830" stroke-width="2"/>
+          <text x="10" y="132">₱60</text><text x="270" y="62">₱70 from Dec 1</text>
+          <line x1="140" y1="110" x2="140" y2="160" stroke="#7b5cff" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="60" y="160" width="160" height="40" rx="5" fill="#fbfaff" stroke="#7b5cff"/><text x="72" y="177">Ticket · Nov 28</text><text x="72" y="192">keeps ₱60</text>
+          <line x1="400" y1="70" x2="400" y2="160" stroke="#7b5cff" stroke-width="2" stroke-dasharray="4 4"/>
+          <rect x="320" y="160" width="160" height="40" rx="5" fill="#fbfaff" stroke="#7b5cff"/><text x="332" y="177">Ticket · Dec 2</text><text x="332" y="192">uses ₱70</text>
+        </svg>
+      </div>
+    </article>
+
+    <article class="feat flip rv">
+      <div class="stage vis">
+        <div class="slip" aria-label="Example end-of-day slip: payments collected by method, with a ten peso difference flagged">
+          <h4>End of day · Dec 2</h4>
+          <div class="r" style="--i:0"><span>Cash</span><span>2,440.00</span></div>
+          <div class="r" style="--i:1"><span>GCash</span><span>2,280.00</span></div>
+          <div class="r" style="--i:2"><span>Maya</span><span>65.00</span></div>
+          <div class="r" style="--i:3"><span>Bank transfer</span><span>70.00</span></div>
+          <div class="r" style="--i:4"><span>Card</span><span>305.00</span></div>
+          <hr />
+          <div class="r" style="--i:5"><span>Collected</span><span>5,160.00</span></div>
+          <div class="r gap" style="--i:6"><span>Paid vs total</span><span>−10.00</span></div>
+          <p class="note" style="--i:8">Flagged for review. The slip tells you which day, and the tickets behind it.</p>
+        </div>
+      </div>
+      <div class="copy">
+        <h3>A till that reconciles itself</h3>
+        <p>The end-of-day report adds up every payment method, compares it with what the tickets say was owed, and shows any difference with the tickets behind it.</p>
+        <p class="benefit"><span>Benefit</span>Closing takes minutes, and a ten-peso gap gets an answer instead of a shrug.</p>
+      </div>
+    </article>
+
+    <article class="feat rv">
+      <div class="copy">
+        <h3>Know your busiest days and hours</h3>
+        <p>Trends shows revenue by weekday, jobs by hour, and how hard washers and dryers are working over any date range. Every chart has a table behind it.</p>
+        <p class="benefit"><span>Benefit</span>Staff the busy hours, promote the quiet ones, and add capacity where it pays.</p>
+      </div>
+      <div class="stage vis">
+        <div class="wk" role="img" aria-label="Average revenue by weekday in the demo shop: Monday 5,958; Tuesday 5,139; Wednesday 5,606; Thursday 6,048; Friday 7,346; Saturday 9,076; Sunday 8,950 pesos.">
+          <div style="--v:65.6%"><b>5,958</b><i></i><span>Mon</span></div>
+          <div style="--v:56.6%"><b>5,139</b><i></i><span>Tue</span></div>
+          <div style="--v:61.8%"><b>5,606</b><i></i><span>Wed</span></div>
+          <div style="--v:66.6%"><b>6,048</b><i></i><span>Thu</span></div>
+          <div style="--v:80.9%"><b>7,346</b><i></i><span>Fri</span></div>
+          <div class="pk" style="--v:100%"><b>9,076</b><i></i><span>Sat</span></div>
+          <div style="--v:98.6%"><b>8,950</b><i></i><span>Sun</span></div>
+        </div>
+        <p class="vcap">Average revenue per weekday, ₱, demo shop.</p>
+      </div>
+    </article>
+
+    <article class="feat flip rv">
+      <figure class="shot" style="margin:0">
+        <div class="stage">
+          <video class="clip" muted loop playsinline preload="none" poster="media/control.jpg" aria-label="Screen recording of halting a job with a reason, taking a washer out of service, and switching to dark mode.">
+            <source src="media/control.webm" type="video/webm" /><source src="media/control.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </figure>
+      <div class="copy">
+        <h3>Mistakes and breakdowns have rules</h3>
+        <p>A wrong start can be halted in the first minute with a reason. A broken machine is taken out of service with a note, and staff need an admin's approval to override. Voids record who and why. A paid ticket is locked.</p>
+        <p class="benefit"><span>Benefit</span>The counter stays quick, and the till stays honest even on a bad day.</p>
+      </div>
+    </article>
+
+    <article class="feat rv">
+      <div class="copy">
+        <h3>Problems flag themselves</h3>
+        <p>Payments that don't match a total, references used twice and tickets left unpaid are listed on the day they happen. Nothing blocks the attendant mid-shift.</p>
+        <p class="benefit"><span>Benefit</span>You find slips this week, not at month end.</p>
+      </div>
+      <div class="stage vis">
+        <div class="flags" aria-label="Example list of flagged items">
+          <div class="flag" style="--i:0"><em></em><span>Payment doesn't match total<br /><small>Dec 2 · ₱10.00 short</small></span><small>Review</small></div>
+          <div class="flag" style="--i:1"><em></em><span>Reference used twice<br /><small>GCash · two tickets</small></span><small>Review</small></div>
+          <div class="flag" style="--i:2"><em></em><span>Ticket left unpaid<br /><small>Open for 2 days</small></span><small>Review</small></div>
+        </div>
+        <p class="flag-total">230 flagged across 60 days of demo history</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>How it works</h2>
+      <p class="lede">Two ways to look at the same system: what the owner and attendant do, and what the database does while they do it.</p>
+    </div>
+    <div class="switch" role="tablist" aria-label="Choose a view">
+      <button role="tab" id="tab-owner" aria-selected="true" aria-controls="panel-owner" type="button">For the owner</button>
+      <button role="tab" id="tab-hood" aria-selected="false" aria-controls="panel-hood" tabindex="-1" type="button">Under the hood</button>
+    </div>
+
+    <div class="panel" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner">
+      <ol class="steps">
+        <li class="step">
+          <div class="copy"><h3>Start the ticket</h3><p>Pick the customer, the cycle and any add-ons, then tap Start on a free machine. The price is set and the timer begins.</p></div>
+          <div class="stage vis"><div class="builder" aria-label="Animation: filling in a ticket and starting a machine">
+            <div class="f" style="--i:0">Customer<span>Maria Santos</span></div>
+            <div class="f" style="--i:1">Cycle<span>Warm wash · 8 kg</span></div>
+            <div class="f" style="--i:2">Add-ons<span>Detergent</span></div>
+            <div class="go">Start W2</div>
+          </div></div>
+        </li>
+        <li class="step">
+          <div class="copy"><h3>Collect once</h3><p>Add the dryer to the same ticket. The customer pays one total when they pick up, in cash, GCash, Maya, bank transfer or card.</p></div>
+          <div class="stage vis"><div class="slip s2" aria-label="Animation: a ticket with a wash and a dryer is marked paid">
+            <h4>Ticket · Maria Santos</h4>
+            <span class="open-tag">OPEN</span><span class="stamp">PAID</span>
+            <div class="r"><span>Wash W2 · 8 kg</span><span>60.00</span></div>
+            <div class="r"><span>Detergent</span><span>10.00</span></div>
+            <div class="r"><span>Dry D1 · 40 min</span><span>50.00</span></div>
+            <hr />
+            <div class="r"><span>One payment, at pickup</span><span>120.00</span></div>
+            <div class="r" style="font-size:11px;opacity:.6"><span>Sample prices</span><span></span></div>
+          </div></div>
+        </li>
+        <li class="step">
+          <div class="copy"><h3>Read the day</h3><p>Open End of day to check the till, then Trends for the busy hours and machine use. Every figure has a table behind it.</p></div>
+          <figure class="shot" style="margin:0"><div class="stage">
+            <video class="clip" muted loop playsinline preload="none" poster="media/reports.jpg" aria-label="Screen recording of the End of day report and the Trends page, including hovering the busiest-hours grid.">
+              <source src="media/reports.webm" type="video/webm" /><source src="media/reports.mp4" type="video/mp4" />
+            </video></div></figure>
+        </li>
+      </ol>
+    </div>
+
+    <div class="panel" id="panel-hood" role="tabpanel" aria-labelledby="tab-hood" hidden>
+      <div class="flow-wrap">
+        <div class="scen" role="group" aria-label="Pick a scenario">
+          <button type="button" data-s="a" aria-pressed="true">Start a dryer from a finished wash</button>
+          <button type="button" data-s="b" aria-pressed="false">Start a machine that's busy</button>
+          <button type="button" data-s="c" aria-pressed="false">Owner opens Trends</button>
+        </div>
+        <svg id="flow" viewBox="0 0 1000 440" role="img" aria-label="Flowchart: screens call database functions, which write core tables; staging views and marts feed the reports; row-level security covers everything.">
+          <g id="edges">
+            <path class="edge" id="e-app-gate" d="M170 195 H215" />
+            <path class="edge" id="e-gate-core" d="M375 195 H420" />
+            <path class="edge" id="e-core-stg" d="M580 195 H625" />
+            <path class="edge" id="e-stg-mart" d="M775 195 H820" />
+            <path class="edge" id="e-core-audit" d="M500 240 V290" />
+            <path class="edge" id="e-stg-dq" d="M700 240 V290" />
+            <path class="edge" id="e-core-app" d="M500 150 V95 H120 V150" />
+            <path class="edge" id="e-mart-app" d="M900 150 V45 H70 V150" />
+          </g>
+          <g class="node" id="n-app"><rect x="20" y="150" width="150" height="90" rx="8"/><text x="36" y="188">Screens</text><text class="sub" x="36" y="208">Floor board</text><text class="sub" x="36" y="223">Admin pages</text></g>
+          <g class="node" id="n-gate"><rect x="215" y="150" width="160" height="90" rx="8"/><text x="231" y="188">DB function</text><text class="sub" x="231" y="208">role · state · rule</text></g>
+          <g class="node" id="n-core"><rect x="420" y="150" width="160" height="90" rx="8"/><text x="436" y="188">Core tables</text><text class="sub" x="436" y="208">tickets · orders</text><text class="sub" x="436" y="223">payments</text></g>
+          <g class="node" id="n-stg"><rect x="625" y="150" width="150" height="90" rx="8"/><text x="641" y="188">Staging</text><text class="sub" x="641" y="208">stg_ views</text><text class="sub" x="641" y="223">typed, cleaned</text></g>
+          <g class="node" id="n-mart"><rect x="820" y="150" width="160" height="90" rx="8"/><text x="836" y="188">Marts</text><text class="sub" x="836" y="208">mart_ views</text><text class="sub" x="836" y="223">one row per day</text></g>
+          <g class="node" id="n-audit"><rect x="420" y="290" width="160" height="50" rx="8"/><text x="436" y="320">Audit log</text></g>
+          <g class="node" id="n-dq"><rect x="625" y="290" width="150" height="50" rx="8"/><text x="641" y="320">Data checks</text></g>
+          <g class="node" id="n-rls"><rect x="20" y="375" width="960" height="44" rx="8"/><text x="36" y="403">Row-level security</text><text class="sub" x="236" y="402">admin and staff roles, checked on every table</text></g>
+          <text class="cap" x="190" y="60">results return to the screen</text>
+          <circle class="dot" id="dot" r="8" cx="0" cy="0" />
+        </svg>
+        <p class="flow-cap" id="cap" aria-live="polite"></p>
+        <div class="flow-ctl">
+          <button type="button" id="play">Play</button>
+          <button type="button" id="next">Next step</button>
+        </div>
+      </div>
+      <ol class="flow-steps" id="steps"></ol>
+      <ul class="facts" aria-label="Project size">
+        <li><b>17</b> migrations</li><li><b>34</b> database functions</li><li><b>15</b> access policies</li><li><b>272</b> database test assertions</li><li><b>74</b> interface tests</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>Questions owners ask</h2><p class="lede">Short answers. If yours isn't here, the source is open.</p></div>
+    <div class="faq">
+      <details id="faq-demo"><summary>Can I try it?</summary><p>A live demo link is coming soon. It will run on generated data, so you can click anything without touching a real shop. This page's clips are recorded from the same app.</p></details>
+      <details><summary>Is this a finished product?</summary><p>It is a portfolio project first, built to the standard of a deployable one: tests, migrations, role checks and a deployment pipeline. It runs one shop today.</p></details>
+      <details><summary>What do I need to run it?</summary><p>A browser. The attendant can use a phone, tablet or the counter PC, and the app can be installed to the home screen. There is no special till hardware.</p></details>
+      <details><summary>Can staff change prices or edit a paid ticket?</summary><p>No. Prices are set by an admin and copied onto each ticket. A paid ticket is locked, and staff need an admin's approval to override a void or take a machine out of service.</p></details>
+      <details><summary>What happens if a machine breaks mid-cycle?</summary><p>Halt the job with a reason, or take the machine out of service with a note. The ticket stays open, and the outage is logged so the reports show the lost hours.</p></details>
+      <details><summary>Which payment methods does it record?</summary><p>Cash, GCash, Maya, bank transfer and card. The end-of-day report adds each one up and compares the total with what the tickets say was owed.</p></details>
+      <details><summary>Can I trust the numbers?</summary><p>Every chart has a table view, and every figure comes from a view you can query. Prices are fixed on each ticket, so old reports don't move when you change them.</p></details>
+      <details><summary>Does it handle more than one shop, or forecasting?</summary><p>Not yet. Forecasting on top of the reporting layer and multiple branches are next on the list.</p></details>
+      <details><summary>Is the data on this page real?</summary><p>No. Every customer, ticket and peso shown is generated for the demo: 60 days of history across 14 machines.</p></details>
+    </div>
+    <div class="close" style="margin-top:clamp(48px,6vw,88px)">
+      <h2>See it run your shop.</h2>
+      <a class="btn" href="#faq-demo"><i></i>Live demo link coming soon</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>All figures and customers shown are fictional demo data.</p>
+    <p><a href="https://github.com/GlennC-Dev/laundromat-management-system">Source on GitHub ↗</a> · Built by Glenn</p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
