@@ -89,7 +89,6 @@ section { padding: clamp(64px, 9vw, 130px) 0; }
 
 /* features */
 .feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: center; padding: clamp(28px, 4vw, 56px) 0; }
-.feat:first-of-type { border-top: 0; padding-top: 0; }
 .feat.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
 .feat.flip .copy { order: 2; }
 .feat h3 { margin-bottom: 16px; }
@@ -269,3 +268,19 @@ mark { background: var(--mark); color: var(--on-mark); padding: .02em .16em; bor
 .ptl path.ln { stroke-width: 5; stroke-linecap: round; }
 .ptl .pt { fill: var(--mark); stroke: var(--stage-ink); stroke-width: 2; }
 .ptl .bx { fill: var(--stage-2); stroke: var(--violet); stroke-width: 1.5; rx: 10px; }
+
+/* feature slider */
+.snav { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: clamp(20px, 3vw, 36px); }
+.nums { display: flex; gap: 8px; }
+.snav button { font: 700 16px var(--display); width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background .2s, color .2s, transform .15s; }
+.snav button:hover { transform: translateY(-2px); }
+.snav .nums button[aria-current="true"] { background: var(--acc-fill); border-color: var(--acc-fill); color: var(--on-acc); transform: scale(1.1); }
+.snav .arr { border-color: var(--rule); }
+.snav .arr:disabled { opacity: .35; cursor: default; transform: none; }
+.scap { margin: 0 0 0 10px; font: 500 13px var(--mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; flex: 1 1 120px; }
+.scap span { font: 500 12.5px var(--mono); color: var(--ink-2); letter-spacing: .06em; text-transform: uppercase; display: block; margin-bottom: 2px; }
+.slider { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 28px; }
+.slider::-webkit-scrollbar { display: none; }
+.slider:focus-visible { outline-offset: 6px; }
+.slider .feat { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; padding: clamp(8px, 2vw, 24px) 0; }
+@media (max-width: 620px) { .snav .arr { display: none; } .nums { gap: 6px; } .snav button { width: 40px; height: 40px; } .scap { margin-left: 0; flex-basis: 100%; } }
