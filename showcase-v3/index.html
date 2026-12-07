@@ -121,7 +121,7 @@
         <div class="hand" aria-label="Animation: a finished washer is cleared when the dryer starts">
           <div class="slot"><div class="tile done w-done"><b>W1 <span class="st">Done</span></b>Maria Santos<br />Warm wash · 8 kg<div class="bar"><i></i></div></div><div class="tile free w-free"><b>W1 <span class="st">Free</span></b>Ready for the next load<div class="bar"><i></i></div></div></div>
           <div class="arrow" aria-hidden="true">→</div>
-          <div class="slot"><div class="tile free d-free"><b>D1 <span class="st">Free</span></b>Dryer · 12 kg<div class="bar"><i></i></div></div><div class="tile run d-run"><b>D1 <span class="st">Running</span></b>Maria Santos<br />Dry · 40 min<div class="bar"><i style="width:18%"></i></div></div></div>
+          <div class="slot"><div class="tile free d-free"><b>D1 <span class="st">Free</span></b>Dryer · 12 kg<div class="bar"><i></i></div></div><div class="tile run d-run"><b>D1 <span class="st">Running</span></b>Maria Santos<br />Dry · 40 min<div class="bar"><i style="transform:scaleX(.18)"></i></div></div></div>
         </div>
         <p class="hand-cta"><span>Start dryer for Maria</span>one tap, details carried over</p>
       </div>
@@ -217,9 +217,9 @@
       </div>
       <div class="stage vis">
         <div class="flags" aria-label="Example list of flagged items">
-          <div class="flag" style="--i:0"><em></em><span>Payment doesn't match total<br /><small>Dec 2 · ₱10.00 short</small></span><small>Review</small></div>
-          <div class="flag" style="--i:1"><em></em><span>Reference used twice<br /><small>GCash · two tickets</small></span><small>Review</small></div>
-          <div class="flag" style="--i:2"><em></em><span>Ticket left unpaid<br /><small>Open for 2 days</small></span><small>Review</small></div>
+          <div class="flag" style="--i:0"><span>Payment doesn't match total<br /><small>Dec 2, ₱10.00 short</small></span><b class="tag">Mismatch</b></div>
+          <div class="flag" style="--i:1"><span>Reference used twice<br /><small>GCash, two tickets</small></span><b class="tag">Duplicate</b></div>
+          <div class="flag" style="--i:2"><span>Ticket left unpaid<br /><small>Open for 2 days</small></span><b class="tag">Unpaid</b></div>
         </div>
         <p class="flag-total">230 flagged across 60 days of demo history</p>
       </div>
@@ -293,8 +293,8 @@
             <path class="edge" id="e-mart-app" d="M900 150 V45 H70 V150" />
           </g>
           <g class="node" id="n-app"><rect x="20" y="150" width="150" height="90" rx="8"/><text x="36" y="188">Screens</text><text class="sub" x="36" y="208">Floor board</text><text class="sub" x="36" y="223">Admin pages</text></g>
-          <g class="node" id="n-gate"><rect x="215" y="150" width="160" height="90" rx="8"/><text x="231" y="188">DB function</text><text class="sub" x="231" y="208">role · state · rule</text></g>
-          <g class="node" id="n-core"><rect x="420" y="150" width="160" height="90" rx="8"/><text x="436" y="188">Core tables</text><text class="sub" x="436" y="208">tickets · orders</text><text class="sub" x="436" y="223">payments</text></g>
+          <g class="node" id="n-gate"><rect x="215" y="150" width="160" height="90" rx="8"/><text x="231" y="188">DB function</text><text class="sub" x="231" y="208">role and state</text><text class="sub" x="231" y="224">business rule</text></g>
+          <g class="node" id="n-core"><rect x="420" y="150" width="160" height="90" rx="8"/><text x="436" y="188">Core tables</text><text class="sub" x="436" y="208">tickets, orders,</text><text class="sub" x="436" y="224">payments</text></g>
           <g class="node" id="n-stg"><rect x="625" y="150" width="150" height="90" rx="8"/><text x="641" y="188">Staging</text><text class="sub" x="641" y="208">stg_ views</text><text class="sub" x="641" y="223">typed, cleaned</text></g>
           <g class="node" id="n-mart"><rect x="820" y="150" width="160" height="90" rx="8"/><text x="836" y="188">Marts</text><text class="sub" x="836" y="208">mart_ views</text><text class="sub" x="836" y="223">one row per day</text></g>
           <g class="node" id="n-audit"><rect x="420" y="290" width="160" height="50" rx="8"/><text x="436" y="320">Audit log</text></g>
@@ -343,7 +343,8 @@
 <footer>
   <div class="wrap">
     <p>All figures and customers shown are fictional demo data.</p>
-    <p><a href="https://github.com/GlennC-Dev/laundromat-management-system">Source on GitHub ↗</a> · Built by Glenn</p>
+    <p><a href="https://github.com/GlennC-Dev/laundromat-management-system">Source on GitHub</a></p>
+    <p>Built by Glenn</p>
   </div>
 </footer>
 <script src="app.js"></script>

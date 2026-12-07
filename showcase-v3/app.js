@@ -29,11 +29,13 @@
   var numBtns = document.querySelectorAll("#snav .nums button");
   var sprev = document.getElementById("sprev"), snext = document.getElementById("snext"), scap = document.getElementById("scap");
   var sIdx = -1, sTick = false;
+  function fit() { if (sIdx >= 0) sl.style.height = feats[sIdx].offsetHeight + "px"; }
   function show(i, instant) {
     if (i === sIdx) return;
     sIdx = i;
     numBtns.forEach(function (b, k) { b.setAttribute("aria-current", k === i); });
     feats.forEach(function (f, k) { f.classList.toggle("in", k === i); f.setAttribute("aria-hidden", k !== i); });
+    fit();
     sprev.disabled = i === 0; snext.disabled = i === feats.length - 1;
     scap.textContent = "Feature " + (i + 1) + " of " + feats.length;
   }
@@ -52,7 +54,8 @@
   document.getElementById("features").addEventListener("keydown", function (e) {
     if (e.target.closest(".slider, #snav") && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); go(sIdx + (e.key === "ArrowRight" ? 1 : -1)); }
   });
-  addEventListener("resize", function () { sl.scrollTo({ left: Math.max(sIdx, 0) * sl.clientWidth, behavior: "auto" }); });
+  addEventListener("resize", function () { fit(); sl.scrollTo({ left: Math.max(sIdx, 0) * sl.clientWidth, behavior: "auto" }); });
+  if (window.ResizeObserver) { var ro = new ResizeObserver(fit); feats.forEach(function (f) { ro.observe(f); }); }
   show(0);
 
   /* open faq-demo when linked */
@@ -87,11 +90,11 @@
       t.el.className = "tile run";
       var m = Math.floor(t.left / 60), s = t.left % 60;
       st.textContent = m + ":" + (s < 10 ? "0" : "") + s;
-      bar.style.width = (100 - (t.left / t.total) * 100) + "%";
+      bar.style.transform = "scaleX(" + (1 - t.left / t.total) + ")";
     } else if (t.left === 0 && t.total) {
       t.el.className = "tile done"; st.textContent = "Done";
     } else {
-      t.el.className = "tile free"; st.textContent = "Free"; t.el.querySelector(".who").textContent = ""; bar.style.width = "0";
+      t.el.className = "tile free"; st.textContent = "Free"; t.el.querySelector(".who").textContent = ""; bar.style.transform = "scaleX(0)";
     }
   }
   T.forEach(function (t) { if (t.wait !== 2) { start(t); t.left = Math.floor(t.total * (0.2 + Math.random() * 0.6)); } render(t); });
