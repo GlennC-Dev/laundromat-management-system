@@ -241,35 +241,43 @@
     </div>
 
     <div class="panel" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner">
-      <ol class="steps">
-        <li class="step">
-          <div class="copy"><h3>Start the ticket</h3><p>Pick the customer, the cycle and any add-ons, then tap Start on a free machine. The price is set and the timer begins.</p></div>
-          <div class="stage vis"><div class="builder" aria-label="Animation: filling in a ticket and starting a machine">
+      <ol class="trio" id="trio">
+        <li class="tstep">
+          <div class="stage tv"><div class="builder" aria-label="Animation: a ticket is filled in and Start is tapped">
             <div class="f" style="--i:0">Customer<span>Maria Santos</span></div>
-            <div class="f" style="--i:1">Cycle<span>Warm wash · 8 kg</span></div>
+            <div class="f" style="--i:1">Cycle<span>Warm wash, 8 kg</span></div>
             <div class="f" style="--i:2">Add-ons<span>Detergent</span></div>
             <div class="go">Start W2</div>
           </div></div>
+          <span class="stepno">Step 1</span>
+          <h3>Start the ticket</h3>
+          <p>Pick the customer, the cycle and any add-ons, then tap Start on a free machine. The price is set and the timer begins.</p>
         </li>
-        <li class="step">
-          <div class="copy"><h3>Collect once</h3><p>Add the dryer to the same ticket. The customer pays one total when they pick up, in cash, GCash, Maya, bank transfer or card.</p></div>
-          <div class="stage vis"><div class="slip s2" aria-label="Animation: a ticket with a wash and a dryer is marked paid">
-            <h4>Ticket · Maria Santos</h4>
+        <li class="tstep">
+          <div class="stage tv"><div class="slip s2" aria-label="Animation: a ticket with a wash and a dryer is marked paid">
+            <h4>Ticket, Maria Santos</h4>
             <span class="open-tag">OPEN</span><span class="stamp">PAID</span>
-            <div class="r"><span>Wash W2 · 8 kg</span><span>60.00</span></div>
-            <div class="r"><span>Detergent</span><span>10.00</span></div>
-            <div class="r"><span>Dry D1 · 40 min</span><span>50.00</span></div>
+            <div class="r" style="--i:0"><span>Wash W2, 8 kg</span><span>60.00</span></div>
+            <div class="r" style="--i:1"><span>Detergent</span><span>10.00</span></div>
+            <div class="r" style="--i:2"><span>Dry D1, 40 min</span><span>50.00</span></div>
             <hr />
-            <div class="r"><span>Total, paid at pickup</span><span>120.00</span></div>
-            <div class="r" style="font-size:11px;opacity:.6"><span>Sample prices</span><span></span></div>
+            <div class="r" style="--i:3"><span>Total, at pickup</span><span>120.00</span></div>
+            <div class="r small" style="--i:3"><span>Sample prices</span><span></span></div>
           </div></div>
+          <span class="stepno">Step 2</span>
+          <h3>Collect once</h3>
+          <p>Add the dryer to the same ticket. The customer pays one total at pickup, in cash, GCash, Maya, bank transfer or card.</p>
         </li>
-        <li class="step">
-          <div class="copy"><h3>Read the day</h3><p>Open End of day to check the till, then Trends for the busy hours and machine use. Every figure has a table behind it.</p></div>
-          <figure class="shot" style="margin:0"><div class="stage">
-            <video class="clip" muted loop playsinline preload="none" poster="media/reports.jpg" aria-label="Screen recording of the End of day report and the Trends page, including hovering the busiest-hours grid.">
-              <source src="media/reports.webm" type="video/webm" /><source src="media/reports.mp4" type="video/mp4" />
-            </video></div></figure>
+        <li class="tstep">
+          <div class="stage tv"><div class="mini" aria-label="Animation: the end-of-day total appears with hourly bars and a flagged ten peso difference">
+            <p class="mini-h">End of day</p>
+            <p class="mini-n">₱5,160</p>
+            <div class="mini-bars" aria-hidden="true"><i style="--h:.35;--i:0"></i><i style="--h:.5;--i:1"></i><i style="--h:.8;--i:2"></i><i style="--h:1;--i:3"></i><i style="--h:.7;--i:4"></i><i style="--h:.55;--i:5"></i><i style="--h:.3;--i:6"></i></div>
+            <p class="mini-f"><span>Paid vs total, −₱10.00</span><b class="tag">Mismatch</b></p>
+          </div></div>
+          <span class="stepno">Step 3</span>
+          <h3>Read the day</h3>
+          <p>Open End of day to check the till, then Trends for the busy hours and machine use. Every figure has a table behind it.</p>
         </li>
       </ol>
     </div>

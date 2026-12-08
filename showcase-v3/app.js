@@ -58,6 +58,32 @@
   if (window.ResizeObserver) { var ro = new ResizeObserver(fit); feats.forEach(function (f) { ro.observe(f); }); }
   show(0);
 
+
+  /* owner steps: play in order while visible */
+  var trio = document.getElementById("trio");
+  if (trio && !reduce) {
+    var ts = Array.prototype.slice.call(trio.children), tk = -1, tt = null;
+    trio.classList.add("anim");
+    var mark = function (n) { ts.forEach(function (s, i) { s.classList.toggle("on", i === n); s.classList.toggle("done", i < n); }); };
+    var tick = function () {
+      tk++;
+      if (tk >= ts.length) {
+        tt = setTimeout(function () {
+          trio.classList.add("reset"); tk = -1; mark(-1); void trio.offsetWidth; trio.classList.remove("reset");
+          tt = setTimeout(tick, 700);
+        }, 3200);
+        return;
+      }
+      mark(tk); tt = setTimeout(tick, 3200);
+    };
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        clearTimeout(tt);
+        if (e.isIntersecting) { trio.classList.add("reset"); tk = -1; mark(-1); void trio.offsetWidth; trio.classList.remove("reset"); tt = setTimeout(tick, 400); }
+      });
+    }, { threshold: 0.5 }).observe(trio);
+  }
+
   /* open faq-demo when linked */
   function openHash() {
     var el = location.hash && document.querySelector(location.hash);
