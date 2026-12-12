@@ -11,7 +11,10 @@
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) { :root { --bg:#0b0614; --bg-2:#140c22; --ink:#f3eefb; --ink-2:#c3a5c9; --rule:#34264d; --stage:#1e1430; --stage-ink:#f3eefb; --stage-2:#2a1c42; --violet:#9d4eff; --violet-d:#c3a1ff; --acc-fill:#9d4eff; --on-acc:#0b0614; --pink:#e07fc0; --pink-d:#e07fc0; --good:#e07fc0; --good-fill:#e07fc0; --on-good:#0b0614; --bad:#f08bc8; --on-bad:#0b0614; --mark:#e07fc0; --btn:#9d4eff; --on-btn:#0b0614; } }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#0b0614; --bg-2:#140c22; --ink:#f3eefb; --ink-2:#c3a5c9; --rule:#34264d; --stage:#1e1430; --stage-ink:#f3eefb; --stage-2:#2a1c42; --violet:#9d4eff; --violet-d:#c3a1ff; --acc-fill:#9d4eff; --on-acc:#0b0614; --pink:#e07fc0; --pink-d:#e07fc0; --good:#e07fc0; --good-fill:#e07fc0; --on-good:#0b0614; --bad:#f08bc8; --on-bad:#0b0614; --mark:#e07fc0; --btn:#9d4eff; --on-btn:#0b0614; } }
+:root[data-theme="dark"] { --bg:#0b0614; --bg-2:#140c22; --ink:#f3eefb; --ink-2:#c3a5c9; --rule:#34264d; --stage:#1e1430; --stage-ink:#f3eefb; --stage-2:#2a1c42; --violet:#9d4eff; --violet-d:#c3a1ff; --acc-fill:#9d4eff; --on-acc:#0b0614; --pink:#e07fc0; --pink-d:#e07fc0; --good:#e07fc0; --good-fill:#e07fc0; --on-good:#0b0614; --bad:#f08bc8; --on-bad:#0b0614; --mark:#e07fc0; --btn:#9d4eff; --on-btn:#0b0614; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 72px; }
@@ -391,3 +394,14 @@ footer { font: 400 .8125rem/1.6 var(--display); }
 .trio .tstep .tv { display: flex; align-items: center; justify-content: center; }
 .trio .tv::before, .trio .tv::after { content: none; }
 #how .trio .tv { display: flex; align-items: center; justify-content: center; grid-template-columns: none; }
+
+/* theme toggle */
+.top .wrap { gap: 16px; }
+.tbtn { appearance: none; border: 0; background: transparent; color: var(--ink-2); width: 40px; height: 40px; border-radius: 999px; display: grid; place-items: center; cursor: pointer; margin-left: 8px; transition: color .2s var(--ease), transform .16s var(--ease); flex: none; }
+.tbtn:active { transform: scale(.94); }
+.tbtn:focus-visible { outline: 2px solid var(--violet); outline-offset: 2px; }
+.tbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tbtn .i-sun { display: none; }
+:root[data-theme="dark"] .tbtn .i-sun { display: block; } :root[data-theme="dark"] .tbtn .i-moon { display: none; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tbtn .i-sun { display: block; } :root:not([data-theme="light"]) .tbtn .i-moon { display: none; } }
+@media (hover: hover) and (pointer: fine) { .tbtn:hover { color: var(--ink); } }

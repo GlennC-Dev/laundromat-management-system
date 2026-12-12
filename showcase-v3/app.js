@@ -84,6 +84,26 @@
     }, { threshold: 0.5 }).observe(trio);
   }
 
+
+  /* theme toggle: follows the system until the visitor picks */
+  var tb = document.getElementById("theme"), root = document.documentElement;
+  if (tb) {
+    var sysDark = matchMedia("(prefers-color-scheme: dark)");
+    var isDark = function () { return root.dataset.theme ? root.dataset.theme === "dark" : sysDark.matches; };
+    var sync = function () {
+      tb.setAttribute("aria-label", isDark() ? "Switch to light mode" : "Switch to dark mode");
+      var m = document.querySelectorAll('meta[name="theme-color"]');
+      for (var i = 0; i < m.length; i++) m[i].setAttribute("content", isDark() ? "#0b0614" : "#ffffff");
+    };
+    tb.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    sync();
+  }
+
   /* open faq-demo when linked */
   function openHash() {
     var el = location.hash && document.querySelector(location.hash);
